@@ -34,3 +34,8 @@ Em ambiente autorizado, copie `.engineering/checks.example.json` para `.engineer
 
 ## 7. Pré-flight de capacidades e teste de skills
 Leia [CAPABILITY-ROUTING](CAPABILITY-ROUTING.md) e [READINESS](READINESS.md). Cada integrante registra a versão e o teste real, inclusive resultado negativo, em `.engineering/local/TOOLS.md`. Preserve lockfile gerado pelo instalador real (quando permitido e sem segredos); não use instalações flutuantes no dia. Se o repo fornecido já possui instruções, preserve-as e adote apenas o subconjunto permitido. Se houver conflito ECC/Superpowers/kit, use o workflow competition-* como orquestrador e uma única implementação de cada capacidade; desabilite hooks/skills conflitantes. Não instale tudo.
+
+## V3 — preparação mínima e contingência
+Teste uma sessão por humano, uma revisão separada, um ciclo browser se UI, troca de sessão, clone limpo e integração. Verifique versões e quota, energia e conexão alternativa, conta de deploy só se necessário. Não use --dangerously-skip-permissions. Pré-teste cenário sem API/rede, export de vídeo somente se relevante. Use `round` e `gate` conforme [GATES](GATES.md). `doctor` não valida autenticação, e gate não certifica o produto. Veja [PLAYBOOK-ADJACENTE](PLAYBOOK-ADJACENTE.md) para novas rotas e [RESEARCH-V3](RESEARCH-V3.md) para evidência.
+
+Para operação específica da CLI e prompts curtos de delegação, leia [CLAUDE-OPERATIONS](CLAUDE-OPERATIONS.md). Não utilizar todas as extensões simultaneamente; confirmar descoberta e permissões na versão instalada.

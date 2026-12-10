@@ -11,3 +11,7 @@
 - Consulte `docs/RUNBOOK-240.md` para checkpoints e `docs/TEAM.md` para coordenação. No minuto 195: congelar melhorias opcionais; no 220: candidato final. Se a baseline não estiver pronta no 120, cortar escopo não obrigatório.
 
 Antes de iniciar a rodada, confira orçamento e gate com o relógio oficial. Se faltarem <5 min para a janela de integração, prepare checkpoint em vez de nova implementação. Não iniciar tarefas sem dono, versão de contrato, requisito e critério de aceitação. Em dúvida sobre ferramenta externa, consulte registro local de capacidades pré-testadas; sem PASS local use fallback. Mudanças de estratégia e contrato retornam ao dono da decisão, não ao implementador isolado.
+
+- V3: WIP de implementação = 1 por pessoa; ao bloquear por >5 min, comunique e ajude a liberar o caminho crítico. Use `docs/PLAYBOOK-ADJACENTE.md` seletivamente. Aplique ce-algorithm, ce-data-ai, ce-security, ce-reliability, ce-ux-eval, ce-release apenas quando o risco/requisito justificar. Não aumente número de fases. Registre evidências com SHA e revisor; compare dados e benchmarks sob condições iguais. Consulte `docs/GATES.md` para orçamento e gate local, sem confundir consistência estrutural com validação da prova.
+
+Não copie este kit ou outro material prévio para repositório de submissão sem confirmação de permissões e regras de reutilização (item 6.2). Se autorizado apenas como ambiente de consulta, mantenha separado; não tente contornar restrição com diretório global ou publicação posterior.

@@ -1,5 +1,5 @@
 # Prompts em ordem — comandos e fallback portátil
-As skills são os prompts completos, não nomes fictícios. No Claude Code abra a raiz e use comandos abaixo. Os sete comandos competition-* e ce-drill são manuais; as 17 skills auxiliares podem ser invocadas pelo modelo quando pertinentes ao escopo autorizado. Se o recurso Skill não estiver disponível, leia o SKILL.md pelo caminho completo e aplique os argumentos explicitamente. Nos agentes alternativos, peça leitura do caminho e execução. Subagentes de análise são read-only; pesquisa externa, browser e testes ficam na sessão principal autorizada, que fornece evidências aos revisores.
+As skills são os prompts completos, não nomes fictícios. No Claude Code abra a raiz e use comandos abaixo. Os sete comandos competition-* e ce-drill são manuais; as 23 skills auxiliares podem ser invocadas pelo modelo quando pertinentes ao escopo autorizado. Se o recurso Skill não estiver disponível, leia o SKILL.md pelo caminho completo e aplique os argumentos explicitamente. Nos agentes alternativos, peça leitura do caminho e execução. Subagentes de análise são read-only; pesquisa externa, browser e testes ficam na sessão principal autorizada, que fornece evidências aos revisores.
 
 ## Primeiros 40 minutos (4 pessoas)
 | Ordem | Quem | Prompt |
@@ -61,3 +61,12 @@ Ações 2a–2d simultâneas, 3 pode começar com evidência suficiente. Spikes 
 - `/ce-resume` — Retomar sessão com contexto atualizado sem refazer tarefas prontas.. [Prompt completo](../.claude/skills/ce-resume/SKILL.md)
 - `/ce-judge` — Simular banca ou judge independente a partir da rubrica e versão integrada.. [Prompt completo](../.claude/skills/ce-judge/SKILL.md)
 - `/ce-drill` — Gerar desafio surpresa de treinamento, sem solução antecipada.. [Prompt completo](../.claude/skills/ce-drill/SKILL.md)
+
+## Rotas V3 (sob demanda, não alteram a sequência de sete comandos)
+- `/ce-algorithm Txx` — oráculo, complexidade e I/O. [Skill](../.claude/skills/ce-algorithm/SKILL.md)
+- `/ce-data-ai Txx` — baseline, dados e avaliações. [Skill](../.claude/skills/ce-data-ai/SKILL.md)
+- `/ce-security Txx` — ameaça, licença, segredo e permissões. [Skill](../.claude/skills/ce-security/SKILL.md)
+- `/ce-reliability Txx` — falhas, retries e fallback. [Skill](../.claude/skills/ce-reliability/SKILL.md)
+- `/ce-ux-eval Txx` — browser, tarefa, acessibilidade e screenshots. [Skill](../.claude/skills/ce-ux-eval/SKILL.md)
+- `/ce-release final` — candidato, evidência, reprodução e envio. [Skill](../.claude/skills/ce-release/SKILL.md)
+O competition-loop usa as rotas automaticamente conforme necessidade. O humano mantém WIP=1 e tempo real. Em sessões alternativas leia o SKILL.md explícito. Consulte [GATES](GATES.md).

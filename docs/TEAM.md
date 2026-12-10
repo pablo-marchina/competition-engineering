@@ -34,3 +34,6 @@ Dev 1 → Dev 2, Dev 2 → Dev 3, Dev 3 → Dev 4, Dev 4 → Dev 1, adaptável �
 
 ## Mudança de contrato
 Abrir proposta com motivo, critério, arquivos afetados, versão nova e impacto. Líder + donos aprovam; atualizar CONTRACTS.md e DECISIONS.md; anunciar no chat e compartilhar commit. Replanejar tarefas dependentes e revalidar testes. Se tarde, prefira compatibilidade retroativa.
+
+## V3 — fluxo humano e comunicação
+Uma tarefa implementadora ativa por humano; se bloqueado por mais de cinco minutos, sinalize e procure desbloquear o caminho crítico. Revisão de outra pessoa ou contexto separado, com SHA/diff; nenhum agente read-only executa testes. PRs pequenos e integração contínua. Mudança de contrato é evento explícito: versão, consumidores, impacto, decisão, teste e aceite. Use template HANDOFF ou arquivo de progresso, sem duplicar estado. Dev 4 protege relógio e release, não vira gargalo único de revisão. Não aumentar agentes sem provar produtividade.

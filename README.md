@@ -53,10 +53,21 @@ BRIEF.md              # enunciado original (vazio)
 Não há `src/`, `frontend/` ou `backend/` pré-criados: descubra o formato do desafio e use convenções nativas da stack aprovada. Não invente aplicação antes do enunciado.
 
 ## Publicar para a equipe
-Crie um repo **privado de treinamento**, separado do FilasOff. Se recebeu o bundle, clone com `git clone competition-engineering.bundle competition-engineering`; se recebeu o ZIP, extraia inclusive diretórios ocultos e inicialize Git. Para criar remoto, autentique o GitHub CLI e rode, na raiz do repo local, `gh repo create competition-engineering --private --source=. --remote=origin --push` (se já existir origin, use outro nome de remoto ou configure manualmente). Convide os outros três como colaboradores. Não envie arquivos de prova, dados privados ou tokens a um remoto não autorizado.
+Crie um repo **privado de treinamento**, separado do FilasOff. Se recebeu o bundle, clone com `git clone competition-engineering-v3.bundle competition-engineering-v3`; se recebeu o ZIP, extraia inclusive diretórios ocultos e inicialize Git. Para criar remoto, autentique o GitHub CLI e rode, na raiz do repo local, `gh repo create competition-engineering --private --source=. --remote=origin --push` (se já existir origin, use outro nome de remoto ou configure manualmente). Convide os outros três como colaboradores. Não envie arquivos de prova, dados privados ou tokens a um remoto não autorizado.
 
 ## Estado do kit
 Skills e agentes são originais, baseados nas referências em [SOURCES](docs/SOURCES.md). Não vendorizamos plugins de terceiros e não instalamos nada automaticamente. Scripts são auxiliares, não um scheduler de quatro máquinas: relógio, autorização, handoffs e merge continuam sob supervisão humana. [Matriz de cobertura](docs/COVERAGE.md) distingue capacidade incluída, opcional e não implementada.
 
 ## Revisão de 10/12 — versão auditada
 Leia [auditoria de referências](docs/AUDIT-REFERENCES.md), [mapa de acionamento](docs/CAPABILITY-ROUTING.md) e [pré-flight](docs/READINESS.md). Esta revisão separa capacidade nativa, procedimento orientado por prompt e integração externa não instalada. A validação final agora pode exigir SHA limpo com `--candidate-sha`. Não há motivo para adicionar todas as ferramentas à prova.
+
+## V3 — expansão de pesquisa e correções de operação
+- [Pesquisa ampliada](docs/RESEARCH-V3.md): fontes novas e antigas reconferidas, decisões e limites.
+- [Playbook adjacente](docs/PLAYBOOK-ADJACENTE.md): fluxos condicionais de algoritmo, dados/IA, segurança, resiliência, UX e release.
+- [Cobertura V3](docs/COVERAGE-V3.md): código vs workflow vs integração externa.
+- [Gates](docs/GATES.md): orçamento efetivo por rodada e consistência estrutural de evidência final. Os sete comandos principais não mudam.
+- [Folha rápida](docs/QUICK-START.md): única página operacional de referência no dia. Leia o catálogo antes, não durante a prova. Não utilizar sem autorização.
+
+**Atenção ao item 6.2:** confirmar reutilização de código/material prévio. Este repositório é para treinamento separado, não deve ser copiado automaticamente para o repositório entregue.
+
+[Claude Code — operação avançada](docs/CLAUDE-OPERATIONS.md) reúne seleção de contexto, subagentes, memória, grafos, custos, worktrees, hooks, sandbox e prompts curtos de delegação. Use somente capacidades já testadas.

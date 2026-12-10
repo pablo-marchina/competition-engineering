@@ -41,3 +41,13 @@ Domínio: dados.gov.br, IBGE, documentação setorial, artigos em Scholar/Semant
 
 ## Política de adoção
 Uma nova capacidade precisa: problema concreto, alternativa existente, evidência/compatibilidade, licença, permissões, custo de setup e fallback. Instalar só após autorização, testar e fixar versão. Não habilitar ferramentas que acessam sistemas/dados não relacionados. Se não resolver em 5 minutos durante prova, seguir alternativa já disponível. Se o serviço não funcionar, reduzir escopo sem sacrificar obrigatório. Catálogo é deliberadamente maior que o conjunto ativo.
+
+## Ferramentas adjacentes V3 (condicionais)
+- [Hypothesis](https://hypothesis.readthedocs.io/en/latest/) e [Pact](https://docs.pact.io/): testes por propriedades e contrato; usar apenas se stack já suporta, fallback testes simples com oráculo/schema.
+- [Google SRE](https://sre.google/sre-book/monitoring-distributed-systems/) e [OpenTelemetry](https://opentelemetry.io/docs/concepts/signals/): logs, métricas e traces; para quatro horas, logs locais e request ID geralmente suficientes.
+- [WCAG quickref](https://www.w3.org/WAI/WCAG22/quickref/), [Web Vitals](https://web.dev/articles/vitals), [Storybook visual tests](https://storybook.js.org/docs/writing-tests/visual-testing): qualidade visual, acessibilidade e desempenho; não confundir testes parciais com certificação.
+- [OWASP Agentic 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/), [MCP security](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices): segurança da própria ferramenta de IA; revisar antes de instalar.
+- [Claude Code Agent Teams](https://code.claude.com/docs/en/agent-teams), [permissions](https://code.claude.com/docs/en/permissions), [hooks](https://code.claude.com/docs/en/hooks): extensões nativas condicionais; não ligar experimental/terceiros sem smoke e autorização. Não são rede entre os quatro notebooks.
+- [DORA](https://dora.dev/capabilities/working-in-small-batches/), [Kanban](https://kanbanguides.org/the-kanban-guide/2025.5/): controle de fluxo, não instalar app adicional. [RESEARCH-V3](RESEARCH-V3.md) e [playbook](PLAYBOOK-ADJACENTE.md) relacionam decisões e gatilhos.
+
+- [Observable Plot](https://observablehq.com/plot/), [fast-check](https://fast-check.dev/): visualização de dados e testes por propriedades JS/TS; validar versão estável e stack. [OR-Tools](https://developers.google.com/optimization) e [SimPy](https://simpy.readthedocs.io/en/latest/) são capacidades de métodos, não obrigatoriedades de produto.

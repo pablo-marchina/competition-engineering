@@ -27,8 +27,8 @@ def frontmatter(path):
 
 def doctor(root=ROOT):
     errors = []
-    required = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'BRIEF.md', 'docs/RUNBOOK-240.md', 'docs/TEAM.md', 'docs/PROMPTS.md', 'docs/TOOLS.md', 'docs/SOURCES.md']
-    required += [f'.engineering/{n}.md' for n in ('RUN','CHALLENGE','RUBRIC','STRATEGY','SPEC','ARCHITECTURE','CONTRACTS','DESIGN','DECISIONS','EVALS','TASKS','EXECUTION','RESULTS','DEMO','DELIVERY')]
+    required = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'BRIEF.md', 'docs/RUNBOOK-240.md', 'docs/TEAM.md', 'docs/PROMPTS.md', 'docs/TOOLS.md', 'docs/SOURCES.md', 'docs/RESEARCH-V3.md', 'docs/PLAYBOOK-ADJACENTE.md', 'docs/GATES.md', 'docs/QUICK-START.md', 'docs/COVERAGE-V3.md']
+    required += [f'.engineering/{n}.md' for n in ('RUN','CHALLENGE','RUBRIC','STRATEGY','SPEC','ARCHITECTURE','CONTRACTS','DESIGN','DECISIONS','EVALS','TASKS','EXECUTION','RESULTS','DEMO','DELIVERY','RISKS','SECURITY')]
     required += [f'.engineering/progress/dev-{i}.md' for i in range(1,5)]
     required += [f'.claude/skills/competition-{n}/SKILL.md' for n in ('start','research','plan','loop','sync','optimize','delivery')]
     for name in required:
@@ -48,8 +48,10 @@ def doctor(root=ROOT):
                 if (f.get('disable-model-invocation')=='true') != manual:
                     errors.append(f'Política de invocação incorreta: {expected}')
         except (ValueError,OSError) as e: errors.append(str(e))
-    if len(skills)<7 or not agents: errors.append('Catálogo incompleto')
-    for p in (root/'config/mcp.example.json',root/'.engineering/checks.example.json'):
+    for name in ('ce-algorithm','ce-data-ai','ce-security','ce-reliability','ce-ux-eval','ce-release'):
+        if not (root/'.claude/skills'/name/'SKILL.md').is_file(): errors.append(f'Falta skill {name}')
+    if len(skills)<31 or len(agents)<17: errors.append('Catálogo incompleto')
+    for p in (root/'config/mcp.example.json',root/'.engineering/checks.example.json',root/'.engineering/gate.example.json'):
         try: json.loads(p.read_text(encoding='utf-8'))
         except (OSError,ValueError) as e: errors.append(str(e))
     print(f'Kit: {len(skills)} skills, {len(agents)} agentes, Python {sys.version.split()[0]}')
@@ -80,8 +82,8 @@ def git_state(root):
     return {'sha':read(['rev-parse','HEAD']),'branch':read(['branch','--show-current']),'dirty':(lambda s: None if s is None else bool(s))(read(['status','--porcelain']))}
 
 
-def load_checks(root, config):
-    data=json.loads(Path(config).read_text(encoding='utf-8'))
+def load_checks(root, config, raw=None):
+    data=json.loads(Path(config).read_bytes() if raw is None else raw)
     checks=data.get('checks') if isinstance(data,dict) else None
     if not isinstance(checks,list) or not checks: raise ValueError('Configuração precisa de checks não vazios; configure os testes reais do produto.')
     names=set(); result=[]
@@ -91,7 +93,7 @@ def load_checks(root, config):
         if isinstance(name,str) and name.startswith('EXEMPLO-'): raise ValueError('Substitua checks EXEMPLO pelos comandos reais do produto.')
         if not isinstance(name,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',name) or name in names: raise ValueError('Nome de check inválido ou duplicado')
         if not isinstance(argv,list) or not argv or not all(isinstance(a,str) and a for a in argv): raise ValueError(f'{name}: argv deve ser lista de strings, sem shell implícito')
-        if not isinstance(timeout,(int,float)) or isinstance(timeout,bool) or not 0<timeout<=3600: raise ValueError(f'{name}: timeout inválido')
+        if not isinstance(timeout,(int,float)) or isinstance(timeout,bool) or not math.isfinite(timeout) or not 0<timeout<=3600: raise ValueError(f'{name}: timeout inválido')
         cwd=(root/c.get('cwd','.')).resolve()
         if not cwd.is_relative_to(root.resolve()) or not cwd.is_dir(): raise ValueError(f'{name}: cwd deve existir dentro do projeto')
         names.add(name); result.append((name,argv,cwd,timeout))
@@ -102,11 +104,21 @@ def verify(root, config, task, budget, candidate_sha=None):
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',task): raise ValueError('ID inválido')
     if not math.isfinite(budget) or budget<=0: raise ValueError('Budget deve ser finito e positivo em segundos')
     if candidate_sha is not None and not re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})',candidate_sha): raise ValueError('Informe SHA completo em minúsculas')
-    checks=load_checks(root,config)
-    config_digest=hashlib.sha256(Path(config).read_bytes()).hexdigest()
+    config=Path(config).resolve()
+    raw=config.read_bytes()
+    checks=load_checks(root,config,raw)
+    config_digest=hashlib.sha256(raw).hexdigest()
     before=git_state(root)
     if candidate_sha is not None and (before['sha']!=candidate_sha or before['dirty'] is not False):
         raise ValueError('Candidato não corresponde ao SHA informado ou árvore não está limpa')
+    if candidate_sha is not None:
+        if not config.is_relative_to(root.resolve()): raise ValueError('Configuração de candidato precisa estar dentro do repo')
+        rel=config.relative_to(root.resolve()).as_posix()
+        try:
+            committed=subprocess.check_output(['git','-C',str(root),'show',f'{candidate_sha}:{rel}'],stderr=subprocess.DEVNULL,timeout=5)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
+            raise ValueError('Configuração de candidato precisa estar versionada no SHA informado') from exc
+        if committed!=raw: raise ValueError('Configuração não corresponde aos bytes do commit candidato')
     # Raw logs can contain sensitive data: always local and ignored by Git.
     run=root/'.engineering/local/verification'/f'{task}-{datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")}'
     run.mkdir(parents=True,exist_ok=False)
@@ -129,7 +141,7 @@ def verify(root, config, task, budget, candidate_sha=None):
     try: config_unchanged = hashlib.sha256(Path(config).read_bytes()).hexdigest()==config_digest
     except OSError: config_unchanged=False
     candidate_status='NOT_REQUESTED' if candidate_sha is None else ('PASS' if after['sha']==candidate_sha and after['dirty'] is False and config_unchanged else 'FAIL')
-    report={'task':task,'timestamp_utc':datetime.now(timezone.utc).isoformat(),'git_before':before,'git_after':after,'checks':results,'command_status':'PASS' if success else 'FAIL','candidate_sha':candidate_sha,'candidate_status':candidate_status,'config_sha256':config_digest,'note':'PASS de comandos não prova requisitos. Dirty tree/alterações exigem identificação do diff e nova validação do SHA candidato. Logs locais podem conter segredos; não publicar.'}
+    report={'task':task,'timestamp_utc':datetime.now(timezone.utc).isoformat(),'git_before':before,'git_after':after,'checks':results,'command_status':'PASS' if success else 'FAIL','candidate_sha':candidate_sha,'candidate_status':candidate_status,'config_sha256':config_digest,'note':'Timeout limita o processo direto, não todos os filhos. PASS de comandos não prova requisitos. Dirty tree/alterações exigem identificação do diff e nova validação do SHA candidato. Logs locais podem conter segredos; não publicar.'}
     (run/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(f'Relatório local: {run.relative_to(root)} / report.json')
     return (0 if success and candidate_status != 'FAIL' else 1), report
@@ -147,16 +159,80 @@ def export_codex(root):
     return 0
 
 
+def round_info(start, requested, minutes=240, now=None):
+    if not math.isfinite(requested) or requested <= 0:
+        raise ValueError('Rodada precisa de minutos finitos e positivos')
+    info=clock_info(start,minutes,now)
+    elapsed=info['elapsed_minutes']; gate=info['next_gate']
+    freeze=round(195*minutes/240); delivery=round(220*minutes/240)
+    if info['state']!='RUNNING':
+        mode=info['state']; effective=0
+    else:
+        mode='DELIVERY' if elapsed>=delivery else 'STABILIZE' if elapsed>=freeze else 'BUILD'
+        effective=max(0,min(requested,info['remaining_minutes'],(gate[0]-elapsed-3) if gate else 0))
+    return {**info,'requested_minutes':requested,'effective_minutes':math.floor(effective*100)/100,
+            'mode':mode,'note':'Janela até o próximo gate menos 3 min de handoff. Humano supervisiona; não controla sessão.'}
+
+
+def gate_check(root, ledger, report):
+    """Structural evidence checks, NOT independent proof of product correctness."""
+    errors=[]
+    if not isinstance(ledger,dict) or not isinstance(report,dict):
+        return {'status':'FAIL','errors':['Ledger e report devem ser objetos JSON']}
+    sha=ledger.get('candidate_sha'); current=git_state(root)
+    if not isinstance(sha,str) or not re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})',sha): errors.append('SHA candidato inválido')
+    if current['sha']!=sha or current['dirty'] is not False: errors.append('Working tree não corresponde ao SHA limpo')
+    if ledger.get('rubric_confirmed') is not True: errors.append('Conjunto de obrigatórios não confirmado pelo humano')
+    if report.get('candidate_sha')!=sha or report.get('candidate_status')!='PASS' or report.get('command_status')!='PASS':
+        errors.append('Relatório sem PASS de comandos e candidato no mesmo SHA')
+    for phase in ('git_before','git_after'):
+        state=report.get(phase)
+        if not isinstance(state,dict) or state.get('sha')!=sha or state.get('dirty') is not False:
+            errors.append(f'Relatório inconsistente: {phase}')
+    checks=report.get('checks')
+    if not isinstance(checks,list) or not checks or any(not isinstance(c,dict) or c.get('status')!='PASS' or c.get('exit_code')!=0 for c in checks):
+        errors.append('Relatório sem checks válidos e aprovados')
+    required=ledger.get('required')
+    if not isinstance(required,list) or not required or any(not isinstance(x,str) or not re.fullmatch(r'R[0-9]{2,6}',x) for x in required):
+        errors.append('Declare lista não vazia de Rxx obrigatórios'); required=[]
+    if len(set(required))!=len(required): errors.append('Requisitos obrigatórios duplicados')
+    rows=ledger.get('evidence'); seen=set()
+    if not isinstance(rows,list): errors.append('Evidência precisa ser lista'); rows=[]
+    for row in rows:
+        if not isinstance(row,dict): errors.append('Registro de evidência inválido'); continue
+        rid=row.get('requirement')
+        if not isinstance(rid,str) or rid not in required: errors.append('Requisito não declarado na lista de obrigatórios'); continue
+        if rid in seen: errors.append(f'{rid}: evidência duplicada')
+        seen.add(rid)
+        if row.get('status')!='PASS': errors.append(f'{rid}: não aprovado')
+        if row.get('sha')!=sha: errors.append(f'{rid}: SHA obsoleto')
+        owner=row.get('owner'); reviewer=row.get('reviewer')
+        if owner not in ('DEV-1','DEV-2','DEV-3','DEV-4') or reviewer not in ('DEV-1','DEV-2','DEV-3','DEV-4') or owner==reviewer:
+            errors.append(f'{rid}: revisão humana cruzada ausente')
+        reference=row.get('reference')
+        if not isinstance(reference,str) or not reference.strip() or reference.strip().upper() in ('PENDENTE','EXEMPLO','N/A','TODO'):
+            errors.append(f'{rid}: referência ausente')
+    for rid in sorted(set(required)-seen): errors.append(f'{rid}: evidência faltante')
+    return {'status':'FAIL' if errors else 'PASS','candidate_sha':sha,'required_count':len(required),'errors':errors,
+            'note':'Consistência estrutural somente. Não verifica veracidade, completude da rubrica ou qualidade do produto.'}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='cmd',required=True)
     sub.add_parser('doctor'); sub.add_parser('export-codex')
     c=sub.add_parser('clock'); c.add_argument('--start',required=True); c.add_argument('--minutes',type=int,default=240)
+    t=sub.add_parser('round'); t.add_argument('--start',required=True); t.add_argument('--requested',type=float,required=True); t.add_argument('--minutes',type=int,default=240)
+    g=sub.add_parser('gate'); g.add_argument('--ledger',type=Path,required=True); g.add_argument('--report',type=Path,required=True)
     v=sub.add_parser('verify'); v.add_argument('--config',required=True,type=Path); v.add_argument('--task',required=True); v.add_argument('--budget',type=float,default=120); v.add_argument('--candidate-sha')
     a=p.parse_args()
     try:
         if a.cmd=='doctor': return doctor()
         if a.cmd=='clock': print(json.dumps(clock_info(a.start,a.minutes),ensure_ascii=False,indent=2)); return 0
         if a.cmd=='export-codex': return export_codex(ROOT)
+        if a.cmd=='round': print(json.dumps(round_info(a.start,a.requested,a.minutes),ensure_ascii=False,indent=2)); return 0
+        if a.cmd=='gate':
+            result=gate_check(ROOT,json.loads(a.ledger.read_text(encoding='utf-8')),json.loads(a.report.read_text(encoding='utf-8')))
+            print(json.dumps(result,ensure_ascii=False,indent=2)); return 0 if result['status']=='PASS' else 1
         return verify(ROOT,a.config.resolve(),a.task,a.budget,a.candidate_sha)[0]
     except (ValueError,OSError,TypeError) as e:
         print(f'ERRO: {e}',file=sys.stderr); return 2

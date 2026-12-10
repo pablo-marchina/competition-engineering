@@ -32,3 +32,15 @@ Não é lista de instalações. Use apenas ferramentas autorizadas e com teste l
 - Subagentes do kit têm Read/Grep/Glob; o agente principal autorizado coleta web, executa testes e produz screenshots. Outro desenvolvedor ou sessão autorizada verifica de modo independente. Não atribua rede, edição ou Bash a agente que não as possui.
 - Uma ferramenta marcada no catálogo não é instalada. Teste acesso, limite de conta, permissões, tempo e fallback antes da prova. Não gere `skills-lock.json` fictício; use o do gerenciador real e fixe o commit de origem quando possível.
 - Leia somente o procedimento acionado e referências pertinentes. Não carregue todos os docs e memória histórica em cada sessão.
+
+## Rotas V3
+| Necessidade | Skill interna | Ferramenta complementar / fallback |
+|---|---|---|
+| Judge ou algoritmo de alto risco | ce-algorithm | CP-Algorithms permitido, Hypothesis/fast-check; oráculo stdlib |
+| Dados/IA/RAG | ce-data-ai | Promptfoo/DeepEval, pandas; casos simples com validação de schema |
+| Fonte/plugin/MCP/segredo | ce-security | revisão local, Gitleaks/Semgrep se aprovados; nenhuma execução desconhecida |
+| API instável/latência | ce-reliability | curl, logs, testes de falha; fallback rotulado |
+| UX real e acessibilidade | ce-ux-eval | Playwright/axe/Impeccable; ensaio com colega |
+| Candidato e entrega | ce-release | clean clone, verify, gate; matriz manual se formato diferente |
+| Prazo curto/WIP | competition-sync | round e relógio humano; cortar opcionais |
+Consultar [playbook](PLAYBOOK-ADJACENTE.md). Novas skills podem ser acionadas pelo agente somente em tarefa aprovada.

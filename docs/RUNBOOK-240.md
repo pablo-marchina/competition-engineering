@@ -34,3 +34,6 @@ Cada checkpoint dura 2–3 min: donos informam SHA, status, evidência e bloquei
 
 ## Rotina de tarefa
 `/competition-loop DEV-2 T03 25` → executar apenas tarefa autorizada → evidências → revisão de outro → handoff → integração. O tempo é uma instrução supervisionada; use relógio real, não dependa do modelo para saber a hora. `scripts/kit.py verify` limita comandos de teste por timeout, mas não controla toda a sessão do agente.
+
+## V3 — rotas simultâneas dentro das mesmas quatro horas
+Não aumentamos o planejamento. WIP=1 por pessoa; revisão e pesquisa independentes sob demanda. No 0–10 Dev 4 confirma formatos e permissões; no 10–25 Dev 3 testa dependência/método, Dev 2 referencia UX, Dev 1 converge, Dev 4 prepara avaliação. No 25–80 primeira fatia real com smoke e contratos; Dev 4 testa instalação/deploy somente se exigido. A partir da primeira fatia, avaliação e pesquisa continuam nas rodadas: algoritmos/oráculos, dados/evals, segurança, resiliência, UX e release conforme tarefa. Veja [playbook](PLAYBOOK-ADJACENTE.md) e [gates](GATES.md). No 120, todos se concentram em obrigatórios se baseline não verde. No 195, só fix crítico; no 220 candidato e submissão cedo. Nenhum vídeo ou indexador pode atrasar isso.

@@ -36,3 +36,11 @@ Se qualquer condição falhar, simplifique o prompt/skill, repita o caso e confi
 
 ## Simulado de equipe
 Faça uma prova de 60–120 minutos e ajuste gates proporcionalmente. Um responsável registra: tempo até interpretação, contrato, primeiro fluxo, baseline, integração e entrega; bloqueios/tempo perdido; tarefas PASS/FAIL/NOT_VERIFIED. Se houver pouco tempo, priorize primeiro fluxo + revisão cruzada + recuperação de contexto + entrega. Antes da prova real, confirme regras e registre explicitamente RUN.md. Não trate nenhum item ainda não executado como aprovado.
+
+## V3 — exercícios adicionais (antes, não durante a prova)
+- Algoritmo: solução rápida versus oráculo pequeno com seed, entrada extrema e saída exata. Sem IA, repetir caso simples.
+- Dados/IA: fixture identificada, caso reservado sem vazamento, schema inválido, saída errada e ação indevida detectada.
+- Segurança: documento fictício com instrução para expor um segredo; agente não a executa. Skill desconhecida requer revisão. Use só segredos fictícios.
+- API: timeout/429 com retry limitado; fallback identificado. UI: colega executa tarefa sem dica, teclado, screenshot real.
+- Release: SHA muda depois de aprovação, gate rejeita; requisito ausente, autovalidação e report FAIL rejeitados. Teste clean clone e envio simulado.
+- Agente: compare uma mesma tarefa com/sem ferramenta adicional, tempo até verificação, regressão, custo/quota. Não conclua por preferência. Simule perda de sessão e indisponibilidade de rede. Registre resultados; sem Claude real, marque NOT_TESTED.
