@@ -18,3 +18,9 @@ Claude Code, Codex e GitHub CLI não estavam instalados neste ambiente. Não hou
 - `python scripts/kit.py doctor`: PASS (31 skills, 17 subagentes; 8 manuais e 23 auxiliares).
 - `python -m unittest discover -s tests -v`: 14/14 testes (9 anteriores + 5 novos grupos de teste), incluindo limites de rodada, gate com relatório real de fixture Git, SHA obsoleto, requisito ausente/duplicado, revisão pelo próprio dono, relatório falho, JSON inválido, configuração de checks ignorada/externa, links locais.
 - Verificações são do kit, com fixtures sintéticas. Não são resultados de Claude/Codex, da solução da prova ou das ferramentas externas. Gate não comprova autenticidade ou completude semântica da rubrica; depende de revisão humana. Timeout não controla toda sessão nem todos subprocessos descendentes. Nenhuma integração externa foi instalada.
+
+## V4 — revisão final (10/12/2026)
+- Base f672c39 preservada; nenhum agente ou skill novo. 31 skills, 17 agentes, 8 manuais / 23 auxiliares. `doctor`: PASS de estrutura; Claude, Codex e gh não encontrados.
+- `python -m unittest discover -s tests -v`: 18/18 grupos de teste passaram. V4: execução em checkout separado sem modificar candidato, gate confronta hash/caminho/nomes/argv/cwd de checks com config versionada, rejeita omissão/alteração de checks e caminho inválido, raiz Git exata, quatro clones e integração incremental contra remoto bare local, roteamento das skills e política de leitura dos agentes. Os quatro clones são fixtures, não quatro humanos ou modelos.
+- Parser YAML real, 49 frontmatters (31 skills, 17 agentes, 1 regra com frontmatter), links locais nos guias e `git diff --check`: PASS.
+- Limites anteriores preservados; teste real de CLI e capacidades externas continua pendente. Nenhuma instalação externa, publicação remota ou alteração do FilasOff. Ver FINAL-AUDIT e WORKSPACE.

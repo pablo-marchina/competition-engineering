@@ -14,3 +14,8 @@
 - Última baseline verde: PENDENTE
 - Freeze opcionais: T+195; candidato: T+220 (ajustar conforme instruções)
 - Fonte oficial de esclarecimentos: PENDENTE
+
+- KIT_ROOT / PRODUCT_ROOT (locais por máquina, registre em `.engineering/local/WORKSPACE.md`): PENDENTE
+- Modo de workspace: PENDENTE (treino combinado / separado autorizado / sem kit)
+- Permissão de enviar enunciado/evidências ao remoto de coordenação: PENDENTE
+- Duração oficial e gates ajustados: PENDENTE

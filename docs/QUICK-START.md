@@ -23,3 +23,5 @@
 Algoritmo: ce-algorithm, I/O, oráculo, limites, sem UI. Repo existente: ce-context, mapa, testes baseline, não reescrever. Dados/IA: ce-data-ai, evals e segurança. API: ce-reliability e contrato. Produto web: ce-design + ce-ux-eval. Release: ce-release. Ferramentas externas somente se permitidas e pré-testadas. Vídeo/3D apenas se explica valor e baseline protegida. Se faltar internet/modelo, use alternativa local permitida ou trabalho manual.
 
 Ver [GATES](GATES.md) para comandos, [PLAYBOOK](PLAYBOOK-ADJACENTE.md) para rotas. Esta folha não substitui enunciado/regulamento.
+
+**Antes de qualquer loop:** escolha modo em [WORKSPACE](WORKSPACE.md) e declare as duas raízes. Confirme que todos receberam a mesma versão do contrato e base do produto; se não, não execute código dependente. Use [CARD-240](CARD-240.md) como folha única da equipe.

@@ -27,7 +27,7 @@ def frontmatter(path):
 
 def doctor(root=ROOT):
     errors = []
-    required = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'BRIEF.md', 'docs/RUNBOOK-240.md', 'docs/TEAM.md', 'docs/PROMPTS.md', 'docs/TOOLS.md', 'docs/SOURCES.md', 'docs/RESEARCH-V3.md', 'docs/PLAYBOOK-ADJACENTE.md', 'docs/GATES.md', 'docs/QUICK-START.md', 'docs/COVERAGE-V3.md']
+    required = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'BRIEF.md', 'docs/RUNBOOK-240.md', 'docs/TEAM.md', 'docs/PROMPTS.md', 'docs/TOOLS.md', 'docs/SOURCES.md', 'docs/RESEARCH-V3.md', 'docs/PLAYBOOK-ADJACENTE.md', 'docs/GATES.md', 'docs/QUICK-START.md', 'docs/COVERAGE-V3.md', 'docs/WORKSPACE.md', 'docs/CARD-240.md', 'docs/FINAL-AUDIT.md']
     required += [f'.engineering/{n}.md' for n in ('RUN','CHALLENGE','RUBRIC','STRATEGY','SPEC','ARCHITECTURE','CONTRACTS','DESIGN','DECISIONS','EVALS','TASKS','EXECUTION','RESULTS','DEMO','DELIVERY','RISKS','SECURITY')]
     required += [f'.engineering/progress/dev-{i}.md' for i in range(1,5)]
     required += [f'.claude/skills/competition-{n}/SKILL.md' for n in ('start','research','plan','loop','sync','optimize','delivery')]
@@ -79,7 +79,7 @@ def git_state(root):
             p=subprocess.run(['git','-C',str(root),*args],capture_output=True,text=True,timeout=5)
             return p.stdout.strip() if p.returncode==0 else None
         except (OSError,subprocess.TimeoutExpired): return None
-    return {'sha':read(['rev-parse','HEAD']),'branch':read(['branch','--show-current']),'dirty':(lambda s: None if s is None else bool(s))(read(['status','--porcelain']))}
+    return {'sha':read(['rev-parse','HEAD']),'branch':read(['branch','--show-current']),'dirty':(lambda s: None if s is None else bool(s))(read(['status','--porcelain','--untracked-files=all','--ignore-submodules=none']))}
 
 
 def load_checks(root, config, raw=None):
@@ -94,13 +94,39 @@ def load_checks(root, config, raw=None):
         if not isinstance(name,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',name) or name in names: raise ValueError('Nome de check inválido ou duplicado')
         if not isinstance(argv,list) or not argv or not all(isinstance(a,str) and a for a in argv): raise ValueError(f'{name}: argv deve ser lista de strings, sem shell implícito')
         if not isinstance(timeout,(int,float)) or isinstance(timeout,bool) or not math.isfinite(timeout) or not 0<timeout<=3600: raise ValueError(f'{name}: timeout inválido')
-        cwd=(root/c.get('cwd','.')).resolve()
+        directory=c.get('cwd','.')
+        if not isinstance(directory,str) or not directory: raise ValueError(f'{name}: cwd inválido')
+        cwd=(root/directory).resolve()
         if not cwd.is_relative_to(root.resolve()) or not cwd.is_dir(): raise ValueError(f'{name}: cwd deve existir dentro do projeto')
         names.add(name); result.append((name,argv,cwd,timeout))
     return result
 
 
-def verify(root, config, task, budget, candidate_sha=None):
+def committed_config(root, config, sha):
+    """Return tracked config bytes, rejecting paths outside the exact checkout."""
+    root=Path(root).resolve(); config=Path(config).resolve()
+    if not config.is_relative_to(root): raise ValueError('Configuração de candidato precisa estar dentro do repo')
+    rel=config.relative_to(root).as_posix()
+    try:
+        committed=subprocess.check_output(['git','-C',str(root),'show',f'{sha}:{rel}'],stderr=subprocess.DEVNULL,timeout=5)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
+        raise ValueError('Configuração de candidato precisa estar versionada no SHA informado') from exc
+    if committed!=config.read_bytes(): raise ValueError('Configuração não corresponde aos bytes do commit candidato')
+    return rel, committed
+
+
+def repository_root(path):
+    root=Path(path).resolve()
+    try:
+        actual=Path(subprocess.check_output(['git','-C',str(root),'rev-parse','--show-toplevel'],text=True,stderr=subprocess.DEVNULL,timeout=5).strip()).resolve()
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
+        raise ValueError('Informe a raiz de um checkout Git válido') from exc
+    if actual!=root: raise ValueError('Informe a raiz Git exata, não um subdiretório')
+    return root
+
+
+def verify(root, config, task, budget, candidate_sha=None, output_root=None):
+    root=Path(root).resolve()
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',task): raise ValueError('ID inválido')
     if not math.isfinite(budget) or budget<=0: raise ValueError('Budget deve ser finito e positivo em segundos')
     if candidate_sha is not None and not re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})',candidate_sha): raise ValueError('Informe SHA completo em minúsculas')
@@ -111,16 +137,16 @@ def verify(root, config, task, budget, candidate_sha=None):
     before=git_state(root)
     if candidate_sha is not None and (before['sha']!=candidate_sha or before['dirty'] is not False):
         raise ValueError('Candidato não corresponde ao SHA informado ou árvore não está limpa')
+    config_path=None
     if candidate_sha is not None:
-        if not config.is_relative_to(root.resolve()): raise ValueError('Configuração de candidato precisa estar dentro do repo')
-        rel=config.relative_to(root.resolve()).as_posix()
-        try:
-            committed=subprocess.check_output(['git','-C',str(root),'show',f'{candidate_sha}:{rel}'],stderr=subprocess.DEVNULL,timeout=5)
-        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
-            raise ValueError('Configuração de candidato precisa estar versionada no SHA informado') from exc
-        if committed!=raw: raise ValueError('Configuração não corresponde aos bytes do commit candidato')
-    # Raw logs can contain sensitive data: always local and ignored by Git.
-    run=root/'.engineering/local/verification'/f'{task}-{datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")}'
+        repository_root(root)
+        config_path, committed=committed_config(root,config,candidate_sha)
+        if committed!=raw: raise ValueError('Configuração alterada durante leitura')
+    # Output lives in the kit when verifying a separate product checkout.
+    output_root=Path(output_root or root).resolve()
+    local=output_root/'.engineering/local/verification'
+    if not local.resolve().is_relative_to(output_root): raise ValueError('Destino de logs fora do diretório autorizado')
+    run=local/f'{task}-{datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")}'
     run.mkdir(parents=True,exist_ok=False)
     deadline=time.monotonic()+budget; results=[]
     for name,argv,cwd,timeout in checks:
@@ -141,9 +167,9 @@ def verify(root, config, task, budget, candidate_sha=None):
     try: config_unchanged = hashlib.sha256(Path(config).read_bytes()).hexdigest()==config_digest
     except OSError: config_unchanged=False
     candidate_status='NOT_REQUESTED' if candidate_sha is None else ('PASS' if after['sha']==candidate_sha and after['dirty'] is False and config_unchanged else 'FAIL')
-    report={'task':task,'timestamp_utc':datetime.now(timezone.utc).isoformat(),'git_before':before,'git_after':after,'checks':results,'command_status':'PASS' if success else 'FAIL','candidate_sha':candidate_sha,'candidate_status':candidate_status,'config_sha256':config_digest,'note':'Timeout limita o processo direto, não todos os filhos. PASS de comandos não prova requisitos. Dirty tree/alterações exigem identificação do diff e nova validação do SHA candidato. Logs locais podem conter segredos; não publicar.'}
+    report={'task':task,'timestamp_utc':datetime.now(timezone.utc).isoformat(),'git_before':before,'git_after':after,'checks':results,'command_status':'PASS' if success else 'FAIL','candidate_sha':candidate_sha,'candidate_status':candidate_status,'config_sha256':config_digest,'config_path':config_path,'note':'Timeout limita o processo direto, não todos os filhos. PASS de comandos não prova requisitos. Dirty tree/alterações exigem identificação do diff e nova validação do SHA candidato. Logs locais podem conter segredos; não publicar.'}
     (run/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(f'Relatório local: {run.relative_to(root)} / report.json')
+    print(f'Relatório local: {run.relative_to(output_root)} / report.json')
     return (0 if success and candidate_status != 'FAIL' else 1), report
 
 
@@ -154,6 +180,8 @@ def export_codex(root):
     for p in paths:
         fields,body=frontmatter(p); dst=target/p.parent.name/'SKILL.md'; dst.parent.mkdir(parents=True,exist_ok=False)
         body=body.replace('$ARGUMENTS','argumentos informados pelo usuário')
+        if fields.get('disable-model-invocation')=='true':
+            body='Inicie somente mediante solicitação explícita do humano.\n\n'+body
         dst.write_text(f'---\nname: {fields["name"]}\ndescription: {fields["description"]}\n---\n\n{body}\n',encoding='utf-8')
     print(f'{len(paths)} skills exportadas; confira descoberta na CLI instalada. Não há instalação externa.')
     return 0
@@ -192,6 +220,20 @@ def gate_check(root, ledger, report):
     checks=report.get('checks')
     if not isinstance(checks,list) or not checks or any(not isinstance(c,dict) or c.get('status')!='PASS' or c.get('exit_code')!=0 for c in checks):
         errors.append('Relatório sem checks válidos e aprovados')
+    # Bind the report to the committed list of commands, not merely its self-reported PASS.
+    try:
+        rel=report.get('config_path')
+        if not isinstance(rel,str) or not rel or Path(rel).is_absolute(): raise ValueError('Caminho de configuração inválido')
+        repository_root(root)
+        _, raw=committed_config(root,Path(root)/rel,sha)
+        if hashlib.sha256(raw).hexdigest()!=report.get('config_sha256'):
+            raise ValueError('Hash de configuração divergente')
+        expected=load_checks(root,Path(root)/rel,raw)
+        expected_rows=[(name,argv,str(cwd.relative_to(Path(root).resolve()))) for name,argv,cwd,_ in expected]
+        actual_rows=[(c.get('name'),c.get('argv'),c.get('cwd')) for c in checks] if isinstance(checks,list) and all(isinstance(c,dict) for c in checks) else []
+        if actual_rows!=expected_rows: raise ValueError('Lista de checks do relatório diverge da configuração versionada')
+    except (ValueError,TypeError,OSError) as exc:
+        errors.append(f'Configuração/evidência: {exc}')
     required=ledger.get('required')
     if not isinstance(required,list) or not required or any(not isinstance(x,str) or not re.fullmatch(r'R[0-9]{2,6}',x) for x in required):
         errors.append('Declare lista não vazia de Rxx obrigatórios'); required=[]
@@ -222,8 +264,8 @@ def main():
     sub.add_parser('doctor'); sub.add_parser('export-codex')
     c=sub.add_parser('clock'); c.add_argument('--start',required=True); c.add_argument('--minutes',type=int,default=240)
     t=sub.add_parser('round'); t.add_argument('--start',required=True); t.add_argument('--requested',type=float,required=True); t.add_argument('--minutes',type=int,default=240)
-    g=sub.add_parser('gate'); g.add_argument('--ledger',type=Path,required=True); g.add_argument('--report',type=Path,required=True)
-    v=sub.add_parser('verify'); v.add_argument('--config',required=True,type=Path); v.add_argument('--task',required=True); v.add_argument('--budget',type=float,default=120); v.add_argument('--candidate-sha')
+    g=sub.add_parser('gate'); g.add_argument('--ledger',type=Path,required=True); g.add_argument('--report',type=Path,required=True); g.add_argument('--repo',type=Path,help='Raiz Git do produto, se separado do kit')
+    v=sub.add_parser('verify'); v.add_argument('--config',required=True,type=Path); v.add_argument('--task',required=True); v.add_argument('--budget',type=float,default=120); v.add_argument('--candidate-sha'); v.add_argument('--repo',type=Path,help='Raiz Git do produto, se separado do kit')
     a=p.parse_args()
     try:
         if a.cmd=='doctor': return doctor()
@@ -231,9 +273,9 @@ def main():
         if a.cmd=='export-codex': return export_codex(ROOT)
         if a.cmd=='round': print(json.dumps(round_info(a.start,a.requested,a.minutes),ensure_ascii=False,indent=2)); return 0
         if a.cmd=='gate':
-            result=gate_check(ROOT,json.loads(a.ledger.read_text(encoding='utf-8')),json.loads(a.report.read_text(encoding='utf-8')))
+            result=gate_check(repository_root(a.repo) if a.repo else ROOT,json.loads(a.ledger.read_text(encoding='utf-8')),json.loads(a.report.read_text(encoding='utf-8')))
             print(json.dumps(result,ensure_ascii=False,indent=2)); return 0 if result['status']=='PASS' else 1
-        return verify(ROOT,a.config.resolve(),a.task,a.budget,a.candidate_sha)[0]
+        return verify(repository_root(a.repo) if a.repo else ROOT,a.config.resolve(),a.task,a.budget,a.candidate_sha,output_root=ROOT)[0]
     except (ValueError,OSError,TypeError) as e:
         print(f'ERRO: {e}',file=sys.stderr); return 2
 

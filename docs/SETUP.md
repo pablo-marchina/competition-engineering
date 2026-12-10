@@ -39,3 +39,5 @@ Leia [CAPABILITY-ROUTING](CAPABILITY-ROUTING.md) e [READINESS](READINESS.md). Ca
 Teste uma sessão por humano, uma revisão separada, um ciclo browser se UI, troca de sessão, clone limpo e integração. Verifique versões e quota, energia e conexão alternativa, conta de deploy só se necessário. Não use --dangerously-skip-permissions. Pré-teste cenário sem API/rede, export de vídeo somente se relevante. Use `round` e `gate` conforme [GATES](GATES.md). `doctor` não valida autenticação, e gate não certifica o produto. Veja [PLAYBOOK-ADJACENTE](PLAYBOOK-ADJACENTE.md) para novas rotas e [RESEARCH-V3](RESEARCH-V3.md) para evidência.
 
 Para operação específica da CLI e prompts curtos de delegação, leia [CLAUDE-OPERATIONS](CLAUDE-OPERATIONS.md). Não utilizar todas as extensões simultaneamente; confirmar descoberta e permissões na versão instalada.
+
+V4: [WORKSPACE](WORKSPACE.md) explica operação separada e modo sem kit. Teste a opção `--repo` em laboratório e a descoberta de skills com `/skills`. Não confunda carregamento de instruções com permissão de executar. Não instale ou utilize capacidades ainda não validadas durante a prova; fallback manual é suficiente.

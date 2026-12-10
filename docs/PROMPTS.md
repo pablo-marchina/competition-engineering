@@ -1,5 +1,5 @@
 # Prompts em ordem — comandos e fallback portátil
-As skills são os prompts completos, não nomes fictícios. No Claude Code abra a raiz e use comandos abaixo. Os sete comandos competition-* e ce-drill são manuais; as 23 skills auxiliares podem ser invocadas pelo modelo quando pertinentes ao escopo autorizado. Se o recurso Skill não estiver disponível, leia o SKILL.md pelo caminho completo e aplique os argumentos explicitamente. Nos agentes alternativos, peça leitura do caminho e execução. Subagentes de análise são read-only; pesquisa externa, browser e testes ficam na sessão principal autorizada, que fornece evidências aos revisores.
+As skills são os prompts completos, não nomes fictícios. No Claude Code abra a raiz autorizada conforme WORKSPACE.md e use comandos abaixo. Os sete comandos competition-* e ce-drill são manuais; as 23 skills auxiliares podem ser invocadas pelo modelo quando pertinentes ao escopo autorizado. Se o recurso Skill não estiver disponível, leia o SKILL.md pelo caminho completo e aplique os argumentos explicitamente. Nos agentes alternativos, peça leitura do caminho e execução. Subagentes de análise são read-only; pesquisa externa, browser e testes ficam na sessão principal autorizada, que fornece evidências aos revisores.
 
 ## Primeiros 40 minutos (4 pessoas)
 | Ordem | Quem | Prompt |
@@ -70,3 +70,5 @@ Ações 2a–2d simultâneas, 3 pode começar com evidência suficiente. Spikes 
 - `/ce-ux-eval Txx` — browser, tarefa, acessibilidade e screenshots. [Skill](../.claude/skills/ce-ux-eval/SKILL.md)
 - `/ce-release final` — candidato, evidência, reprodução e envio. [Skill](../.claude/skills/ce-release/SKILL.md)
 O competition-loop usa as rotas automaticamente conforme necessidade. O humano mantém WIP=1 e tempo real. Em sessões alternativas leia o SKILL.md explícito. Consulte [GATES](GATES.md).
+
+**Prefixo de sessão para todos os comandos:** informe `KIT_ROOT=[raiz do kit]; PRODUCT_ROOT=[raiz Git do produto]; DEV-n; modo TREINO/PROVA; autorização; T0; prazo`. Confirme instruções nativas do produto e leia WORKSPACE. Se nenhuma autorização para kit na prova, não use os prompts preparados. Em laboratório, as duas raízes podem ser iguais.

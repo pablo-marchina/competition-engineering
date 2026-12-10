@@ -53,7 +53,7 @@ BRIEF.md              # enunciado original (vazio)
 Não há `src/`, `frontend/` ou `backend/` pré-criados: descubra o formato do desafio e use convenções nativas da stack aprovada. Não invente aplicação antes do enunciado.
 
 ## Publicar para a equipe
-Crie um repo **privado de treinamento**, separado do FilasOff. Se recebeu o bundle, clone com `git clone competition-engineering-v3.bundle competition-engineering-v3`; se recebeu o ZIP, extraia inclusive diretórios ocultos e inicialize Git. Para criar remoto, autentique o GitHub CLI e rode, na raiz do repo local, `gh repo create competition-engineering --private --source=. --remote=origin --push` (se já existir origin, use outro nome de remoto ou configure manualmente). Convide os outros três como colaboradores. Não envie arquivos de prova, dados privados ou tokens a um remoto não autorizado.
+Crie um repo **privado de treinamento**, separado do FilasOff. Se recebeu o bundle, clone com `git clone competition-engineering-final.bundle competition-engineering-final`; se recebeu o ZIP, extraia inclusive diretórios ocultos e inicialize Git. Para criar remoto, autentique o GitHub CLI e rode, na raiz do repo local, `gh repo create competition-engineering --private --source=. --remote=origin --push` (se já existir origin, use outro nome de remoto ou configure manualmente). Convide os outros três como colaboradores. Não envie arquivos de prova, dados privados ou tokens a um remoto não autorizado.
 
 ## Estado do kit
 Skills e agentes são originais, baseados nas referências em [SOURCES](docs/SOURCES.md). Não vendorizamos plugins de terceiros e não instalamos nada automaticamente. Scripts são auxiliares, não um scheduler de quatro máquinas: relógio, autorização, handoffs e merge continuam sob supervisão humana. [Matriz de cobertura](docs/COVERAGE.md) distingue capacidade incluída, opcional e não implementada.
@@ -71,3 +71,6 @@ Leia [auditoria de referências](docs/AUDIT-REFERENCES.md), [mapa de acionamento
 **Atenção ao item 6.2:** confirmar reutilização de código/material prévio. Este repositório é para treinamento separado, não deve ser copiado automaticamente para o repositório entregue.
 
 [Claude Code — operação avançada](docs/CLAUDE-OPERATIONS.md) reúne seleção de contexto, subagentes, memória, grafos, custos, worktrees, hooks, sandbox e prompts curtos de delegação. Use somente capacidades já testadas.
+
+## Revisão final — V4
+Comece pela [folha única de 240 minutos](docs/CARD-240.md) e pelo [modo de workspace](docs/WORKSPACE.md). O kit continua com os mesmos sete comandos, 31 skills e 17 agentes. O [relatório de auditoria final](docs/FINAL-AUDIT.md) reúne cobertura, ajustes e limites. O executor agora aceita `--repo` para validar o produto separado e reconfere a configuração versionada no gate. Não é um controlador autônomo. Não há necessidade de instalar todos os plugins.

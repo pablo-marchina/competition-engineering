@@ -13,7 +13,7 @@ Argumentos: $ARGUMENTS (DEV-n Txx minutos). Confirme tarefa/dono/branch/base/con
 3. EVAL FIRST: ce-eval / testes RED quando aplicável; separar casos reservados.
 4. BUILD: ce-build → solução mínima e green; ce-design se UI; ce-demo só se autorizada e baseline protegida.
 5. VERIFY: ce-verify e comandos reais; falhou → ce-debug.
-6. REVIEW: ce-review spec antes de quality; delegar subagente independente ou colega em sessão nova. Se indisponível, NOT_VERIFIED, solicitar.
+6. REVIEW: fixe o diff/base/HEAD a revisar (commit local autorizado antes da aprovação final; se ainda dirty, trate como revisão preliminar e revalide o commit); ce-review spec antes de quality; delegar subagente independente ou colega em sessão nova. Se indisponível, NOT_VERIFIED, solicitar.
 7. FIX: reproduzir, alterar mínimo, verificar e re-revisar; após 2 tentativas malsucedidas por problema, BLOCKED.
 8. CHECKPOINT: ce-checkpoint, resultado por Rxx, SHA/diff, review, progresso. READY_FOR_MERGE só após validação; solicitar integração humana.
 
@@ -22,3 +22,5 @@ Repetir somente tarefas autorizadas dentro da janela. Interromper para contrato 
 **Handoff de execução real:** anote a hora de início, deadline da rodada e gate global mais próximo; orçamento efetivo = menor entre prazo da rodada e gate aplicável. Antes de cada tentativa consulte relógio real. Delegue pesquisa/avaliação a um agente independente somente se não bloquear caminho crítico. Para enviar pesquisa externa a um subagente, forneça fontes/evidência já coletadas ou use sessão principal autorizada: os 17 agentes nativos do kit são somente leitura. Nunca presuma que `ce-review` executa testes por si. Use `docs/CAPABILITY-ROUTING.md` para escolher ferramenta e fallback.
 
 V3: antes de cada rodada, consulte relógio oficial e `round` se T0 registrado (docs/GATES.md). WIP=1 por humano. Se problema fechado, ce-algorithm; dados/IA, ce-data-ai; API/falhas, ce-reliability; risco/integração externa, ce-security; UI, ce-design + ce-ux-eval; entrega/primeiro fluxo, ce-release. São ramificações da etapa atual, não novas filas. Use outro subagente para revisão pertinente e devolva evidência. Se bloqueado >5 min, comunique; não desperdice tempo em agente preso. Faça handoff em templates/HANDOFF.md ou progresso existente.
+
+**Workspace e evidência:** use `docs/WORKSPACE.md`. Identifique KIT_ROOT e PRODUCT_ROOT antes de acessar código; Git/branch/SHA referem-se ao produto. Estado de coordenação e logs ficam no kit ou canal autorizado. Se estiverem no mesmo repo, não faça commit de aprovação após congelar o SHA: registre no PR/ledger local. Se produto separado, `verify`/`gate` aceitam `--repo` (config de candidato rastreada no produto); se não autorizado, use verificação nativa e matriz manual. Não copie o kit ao produto por conveniência.

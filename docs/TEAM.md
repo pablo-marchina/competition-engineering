@@ -37,3 +37,7 @@ Abrir proposta com motivo, critério, arquivos afetados, versão nova e impacto.
 
 ## V3 — fluxo humano e comunicação
 Uma tarefa implementadora ativa por humano; se bloqueado por mais de cinco minutos, sinalize e procure desbloquear o caminho crítico. Revisão de outra pessoa ou contexto separado, com SHA/diff; nenhum agente read-only executa testes. PRs pequenos e integração contínua. Mudança de contrato é evento explícito: versão, consumidores, impacto, decisão, teste e aceite. Use template HANDOFF ou arquivo de progresso, sem duplicar estado. Dev 4 protege relógio e release, não vira gargalo único de revisão. Não aumentar agentes sem provar produtividade.
+
+## Compartilhamento sem alterar o candidato
+No modo separado, os quatro clones do kit guardam estado; os quatro clones do produto guardam código (somente se ambos os fluxos autorizados). Leia [WORKSPACE](WORKSPACE.md). Informe base e head do **produto** em cada tarefa, nunca o SHA do kit. Pesquisas iniciais e contratos aprovados devem chegar aos quatro por commit/PR autorizado ou mensagem no canal permitido até T+40; confirme versão e recepção. Se acesso remoto proibido, use coordenação local/verbal conforme regras. A integração de um produto não exige publicar a pesquisa.
+No mesmo repo, o relatório de revisão do head vai para PR/chat ou ledger local, não para um commit posterior no mesmo head. Se for necessário commitar documentação, finalize-a antes de congelar o candidato, faça novo SHA e revalide. Após T+220, somente registro externo ao candidato; recibo não altera a versão entregue.
