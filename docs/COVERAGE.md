@@ -21,3 +21,6 @@
 | Entrega e juiz adversarial | competition-delivery, ce-judge, delivery/evidence | integrado |
 
 A infraestrutura original foi lida e substituída por um fluxo único. Nomes de comandos antigos mapeados acima; não há duplicação de plugins nem necessidade de executar todos. O kit não inclui código prévio de produto, templates de UI específicos, MCP ativo, credenciais, gestão de cloud, CI do projeto ainda desconhecido, sincronização automática de quatro máquinas ou garantia de resultado. Não é uma distribuição completa do ECC/Superpowers; práticas foram adaptadas à prova de 4h. Teste real do Claude Code, login, browser e ferramentas externas depende das máquinas da equipe.
+
+## Atualização auditada
+A política de invocação foi refinada (8 manuais, 17 auxiliares); `verify --candidate-sha` exige SHA e árvore limpa; há mapa de acionamento e casos de teste de skills no treino. Ver [AUDIT-REFERENCES](AUDIT-REFERENCES.md), [CAPABILITY-ROUTING](CAPABILITY-ROUTING.md) e [READINESS](READINESS.md). Não há novos plugins instalados nem teste de agente realizado.

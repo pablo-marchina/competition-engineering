@@ -4,6 +4,7 @@ import io
 import json
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 from scripts import kit
@@ -42,5 +43,40 @@ class TestKit(unittest.TestCase):
             out=(root/'.agents/skills/example/SKILL.md').read_text(encoding='utf-8')
             self.assertNotIn('disable-model-invocation',out); self.assertNotIn('$ARGUMENTS',out)
             with self.assertRaises(ValueError): kit.export_codex(root)
+
+    def test_clock_before_start(self):
+        info=kit.clock_info('2026-12-12T09:00:00-03:00',240,datetime(2026,12,12,11,0,tzinfo=timezone.utc))
+        self.assertEqual(info['remaining_minutes'],240)
+        self.assertEqual(info['state'],'NOT_STARTED')
+
+    def test_example_rejected(self):
+        with self.assertRaises(ValueError):
+            kit.load_checks(kit.ROOT,kit.ROOT/'.engineering/checks.example.json')
+
+    def test_budget_not_finite(self):
+        with self.assertRaises(ValueError):
+            kit.verify(kit.ROOT,kit.ROOT/'.engineering/checks.example.json','T01',float('nan'))
+
+    def test_candidate_validation(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            def git(*args):
+                return subprocess.check_output(['git','-C',str(root),*args],text=True,stderr=subprocess.DEVNULL).strip()
+            git('init'); git('config','user.name','Kit Test'); git('config','user.email','test@example.invalid')
+            (root/'.gitignore').write_text('.engineering/local/\n')
+            (root/'product.txt').write_text('original')
+            p=root/'checks.json'
+            p.write_text(json.dumps({'checks':[{'name':'product-test','argv':[sys.executable,'-c','print(123)']}]}))
+            git('add','.'); git('commit','-m','base'); sha=git('rev-parse','HEAD')
+            with contextlib.redirect_stdout(io.StringIO()): code,report=kit.verify(root,p,'final',5,sha)
+            self.assertEqual(code,0); self.assertEqual(report['candidate_status'],'PASS'); self.assertEqual(len(report['config_sha256']),64)
+            with self.assertRaises(ValueError): kit.verify(root,p,'final',5,'0'*40)
+            (root/'product.txt').write_text('dirty')
+            with self.assertRaises(ValueError): kit.verify(root,p,'final',5,sha)
+            git('restore','product.txt')
+            p.write_text(json.dumps({'checks':[{'name':'mutator','argv':[sys.executable,'-c',"from pathlib import Path; Path('product.txt').write_text('changed')"]}]}))
+            git('add','checks.json'); git('commit','-m','mutator'); sha=git('rev-parse','HEAD')
+            with contextlib.redirect_stdout(io.StringIO()): code,report=kit.verify(root,p,'final',5,sha)
+            self.assertEqual(code,1); self.assertEqual(report['candidate_status'],'FAIL'); self.assertEqual(report['command_status'],'PASS')
 
 if __name__=='__main__': unittest.main()

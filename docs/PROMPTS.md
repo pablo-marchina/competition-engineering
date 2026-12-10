@@ -1,5 +1,5 @@
 # Prompts em ordem — comandos e fallback portátil
-As skills são os prompts completos, não nomes fictícios. No Claude Code abra a raiz e use comandos abaixo. Todos são de invocação manual para não consumir contexto; o orquestrador lê os SKILL.md especializados sob demanda. Nos agentes alternativos, peça leitura do caminho e execução. Subagentes de análise são read-only; pesquisa externa, browser e testes ficam na sessão principal autorizada, que fornece evidências aos revisores.
+As skills são os prompts completos, não nomes fictícios. No Claude Code abra a raiz e use comandos abaixo. Os sete comandos competition-* e ce-drill são manuais; as 17 skills auxiliares podem ser invocadas pelo modelo quando pertinentes ao escopo autorizado. Se o recurso Skill não estiver disponível, leia o SKILL.md pelo caminho completo e aplique os argumentos explicitamente. Nos agentes alternativos, peça leitura do caminho e execução. Subagentes de análise são read-only; pesquisa externa, browser e testes ficam na sessão principal autorizada, que fornece evidências aos revisores.
 
 ## Primeiros 40 minutos (4 pessoas)
 | Ordem | Quem | Prompt |

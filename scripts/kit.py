@@ -3,6 +3,8 @@
 import argparse
 from datetime import datetime, timezone
 import json
+import hashlib
+import math
 from pathlib import Path
 import re
 import shutil
@@ -41,7 +43,10 @@ def doctor(root=ROOT):
                 errors.append(f'Nome inválido: {p.relative_to(root)}')
             if not f.get('description') or len(f['description'])>1024 or not body:
                 errors.append(f'Descrição/corpo inválido: {p.relative_to(root)}')
-            if p.name=='SKILL.md' and f.get('disable-model-invocation')!='true': errors.append(f'Skill não manual: {expected}')
+            if p.name=='SKILL.md':
+                manual = expected.startswith('competition-') or expected == 'ce-drill'
+                if (f.get('disable-model-invocation')=='true') != manual:
+                    errors.append(f'Política de invocação incorreta: {expected}')
         except (ValueError,OSError) as e: errors.append(str(e))
     if len(skills)<7 or not agents: errors.append('Catálogo incompleto')
     for p in (root/'config/mcp.example.json',root/'.engineering/checks.example.json'):
@@ -63,7 +68,7 @@ def clock_info(start, minutes=240, now=None):
     elapsed=(now-t0).total_seconds()/60
     scaled=[(round(x*minutes/240),label) for x,label in GATES]
     pending=next(((x,label) for x,label in scaled if x>elapsed),None)
-    return {'elapsed_minutes':round(elapsed,2),'remaining_minutes':round(max(0,minutes-elapsed),2),'duration_minutes':minutes,'next_gate':pending,'state':'NOT_STARTED' if elapsed<0 else 'ENDED' if elapsed>=minutes else 'RUNNING'}
+    return {'elapsed_minutes':round(elapsed,2),'remaining_minutes':round(min(minutes,max(0,minutes-elapsed)),2),'duration_minutes':minutes,'next_gate':pending,'state':'NOT_STARTED' if elapsed<0 else 'ENDED' if elapsed>=minutes else 'RUNNING'}
 
 
 def git_state(root):
@@ -83,6 +88,7 @@ def load_checks(root, config):
     for c in checks:
         if not isinstance(c,dict): raise ValueError('Check deve ser objeto')
         name=c.get('name'); argv=c.get('argv'); timeout=c.get('timeout_seconds',60)
+        if isinstance(name,str) and name.startswith('EXEMPLO-'): raise ValueError('Substitua checks EXEMPLO pelos comandos reais do produto.')
         if not isinstance(name,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',name) or name in names: raise ValueError('Nome de check inválido ou duplicado')
         if not isinstance(argv,list) or not argv or not all(isinstance(a,str) and a for a in argv): raise ValueError(f'{name}: argv deve ser lista de strings, sem shell implícito')
         if not isinstance(timeout,(int,float)) or isinstance(timeout,bool) or not 0<timeout<=3600: raise ValueError(f'{name}: timeout inválido')
@@ -92,14 +98,19 @@ def load_checks(root, config):
     return result
 
 
-def verify(root, config, task, budget):
+def verify(root, config, task, budget, candidate_sha=None):
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',task): raise ValueError('ID inválido')
-    if budget<=0: raise ValueError('Budget deve ser positivo em segundos')
+    if not math.isfinite(budget) or budget<=0: raise ValueError('Budget deve ser finito e positivo em segundos')
+    if candidate_sha is not None and not re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})',candidate_sha): raise ValueError('Informe SHA completo em minúsculas')
     checks=load_checks(root,config)
+    config_digest=hashlib.sha256(Path(config).read_bytes()).hexdigest()
+    before=git_state(root)
+    if candidate_sha is not None and (before['sha']!=candidate_sha or before['dirty'] is not False):
+        raise ValueError('Candidato não corresponde ao SHA informado ou árvore não está limpa')
     # Raw logs can contain sensitive data: always local and ignored by Git.
     run=root/'.engineering/local/verification'/f'{task}-{datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")}'
     run.mkdir(parents=True,exist_ok=False)
-    before=git_state(root); deadline=time.monotonic()+budget; results=[]
+    deadline=time.monotonic()+budget; results=[]
     for name,argv,cwd,timeout in checks:
         remain=deadline-time.monotonic(); log=run/f'{name}.log'; started=time.monotonic()
         item={'name':name,'argv':argv,'cwd':str(cwd.relative_to(root.resolve())),'log':log.name,'exit_code':None}
@@ -115,10 +126,13 @@ def verify(root, config, task, budget):
         item['elapsed_seconds']=round(time.monotonic()-started,3); results.append(item)
         print(f'{name}: {item["status"]}')
     after=git_state(root); success=all(c['status']=='PASS' for c in results)
-    report={'task':task,'timestamp_utc':datetime.now(timezone.utc).isoformat(),'git_before':before,'git_after':after,'checks':results,'command_status':'PASS' if success else 'FAIL','note':'PASS de comandos não prova requisitos. Dirty tree/alterações exigem identificação do diff e nova validação do SHA candidato. Logs locais podem conter segredos; não publicar.'}
+    try: config_unchanged = hashlib.sha256(Path(config).read_bytes()).hexdigest()==config_digest
+    except OSError: config_unchanged=False
+    candidate_status='NOT_REQUESTED' if candidate_sha is None else ('PASS' if after['sha']==candidate_sha and after['dirty'] is False and config_unchanged else 'FAIL')
+    report={'task':task,'timestamp_utc':datetime.now(timezone.utc).isoformat(),'git_before':before,'git_after':after,'checks':results,'command_status':'PASS' if success else 'FAIL','candidate_sha':candidate_sha,'candidate_status':candidate_status,'config_sha256':config_digest,'note':'PASS de comandos não prova requisitos. Dirty tree/alterações exigem identificação do diff e nova validação do SHA candidato. Logs locais podem conter segredos; não publicar.'}
     (run/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(f'Relatório local: {run.relative_to(root)} / report.json')
-    return (0 if success else 1), report
+    return (0 if success and candidate_status != 'FAIL' else 1), report
 
 
 def export_codex(root):
@@ -137,13 +151,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='cmd',required=True)
     sub.add_parser('doctor'); sub.add_parser('export-codex')
     c=sub.add_parser('clock'); c.add_argument('--start',required=True); c.add_argument('--minutes',type=int,default=240)
-    v=sub.add_parser('verify'); v.add_argument('--config',required=True,type=Path); v.add_argument('--task',required=True); v.add_argument('--budget',type=float,default=120)
+    v=sub.add_parser('verify'); v.add_argument('--config',required=True,type=Path); v.add_argument('--task',required=True); v.add_argument('--budget',type=float,default=120); v.add_argument('--candidate-sha')
     a=p.parse_args()
     try:
         if a.cmd=='doctor': return doctor()
         if a.cmd=='clock': print(json.dumps(clock_info(a.start,a.minutes),ensure_ascii=False,indent=2)); return 0
         if a.cmd=='export-codex': return export_codex(ROOT)
-        return verify(ROOT,a.config.resolve(),a.task,a.budget)[0]
+        return verify(ROOT,a.config.resolve(),a.task,a.budget,a.candidate_sha)[0]
     except (ValueError,OSError,TypeError) as e:
         print(f'ERRO: {e}',file=sys.stderr); return 2
 

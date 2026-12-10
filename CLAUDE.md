@@ -2,3 +2,5 @@
 
 ## Claude Code
 Use as skills do projeto em `.claude/skills/` e os subagentes em `.claude/agents/` conforme necessário. Carregue referências sob demanda; não leia todo o catálogo ou arquivo histórico no início. Antes de `/compact` ou `/clear`, salve checkpoint. Use sessão independente para revisão; Auto Memory é local, não fonte de verdade da equipe. Não execute todos os plugins juntos por padrão.
+
+Os comandos competition-* e ce-drill são iniciados pelo humano. Skills ce-* auxiliares podem ser acionadas sob demanda, apenas dentro da fase e tarefa autorizadas. Use o mapa de capacidades em `docs/CAPABILITY-ROUTING.md` quando houver lacuna concreta; não habilite todos os plugins.

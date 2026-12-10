@@ -57,3 +57,6 @@ Crie um repo **privado de treinamento**, separado do FilasOff. Se recebeu o bund
 
 ## Estado do kit
 Skills e agentes são originais, baseados nas referências em [SOURCES](docs/SOURCES.md). Não vendorizamos plugins de terceiros e não instalamos nada automaticamente. Scripts são auxiliares, não um scheduler de quatro máquinas: relógio, autorização, handoffs e merge continuam sob supervisão humana. [Matriz de cobertura](docs/COVERAGE.md) distingue capacidade incluída, opcional e não implementada.
+
+## Revisão de 10/12 — versão auditada
+Leia [auditoria de referências](docs/AUDIT-REFERENCES.md), [mapa de acionamento](docs/CAPABILITY-ROUTING.md) e [pré-flight](docs/READINESS.md). Esta revisão separa capacidade nativa, procedimento orientado por prompt e integração externa não instalada. A validação final agora pode exigir SHA limpo com `--candidate-sha`. Não há motivo para adicionar todas as ferramentas à prova.

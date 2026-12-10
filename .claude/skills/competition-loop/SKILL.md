@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # competition-loop
 
-Argumentos: $ARGUMENTS (DEV-n Txx minutos). Confirme tarefa/dono/branch/base/contrato e tempo real informado. Consulte docs/LOOPS.md e docs/TEAM.md. Leia somente os SKILL.md ce-* necessários, explicitamente (todos são comandos manuais; não presumir invocação automática).
+Argumentos: $ARGUMENTS (DEV-n Txx minutos). Confirme tarefa/dono/branch/base/contrato e tempo real informado. Consulte docs/LOOPS.md e docs/TEAM.md. Acione as skills ce-* necessárias pela ferramenta Skill, com argumentos explícitos; se não disponível, leia `.claude/skills/<nome>/SKILL.md` e aplique as instruções com o contexto desta rodada. Nunca carregue todas. As 7 skills competition-* e ce-drill são manuais.
 
 1. SELECT: selecionar tarefa autorizada com dependências satisfeitas e maior prioridade. Não duplicar dono.
 2. CONTEXT: ce-context → PRP; ce-research/ce-capability apenas lacuna que altera execução; se necessário, spike.
@@ -18,3 +18,5 @@ Argumentos: $ARGUMENTS (DEV-n Txx minutos). Confirme tarefa/dono/branch/base/con
 8. CHECKPOINT: ce-checkpoint, resultado por Rxx, SHA/diff, review, progresso. READY_FOR_MERGE só após validação; solicitar integração humana.
 
 Repetir somente tarefas autorizadas dentro da janela. Interromper para contrato novo, dependência, falta de permissão, bloqueio, orçamento ou freeze. Não invente tempo restante nem execute loop infinito. A cada checkpoint, envie handoff; sem push/merge/deploy sem autorização. Preserve baseline. Se recomeçar sessão, ce-resume. Não faça pesquisa por pesquisar.
+
+**Handoff de execução real:** anote a hora de início, deadline da rodada e gate global mais próximo; orçamento efetivo = menor entre prazo da rodada e gate aplicável. Antes de cada tentativa consulte relógio real. Delegue pesquisa/avaliação a um agente independente somente se não bloquear caminho crítico. Para enviar pesquisa externa a um subagente, forneça fontes/evidência já coletadas ou use sessão principal autorizada: os 14 agentes nativos do kit são somente leitura. Nunca presuma que `ce-review` executa testes por si. Use `docs/CAPABILITY-ROUTING.md` para escolher ferramenta e fallback.
