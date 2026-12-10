@@ -1,0 +1,9 @@
+---
+name: competition-plan
+description: Convergir pesquisas, validar hipóteses, consolidar especificação, arquitetura, avaliações e plano.
+disable-model-invocation: true
+---
+
+# competition-plan
+
+Líder lê CHALLENGE, RUBRIC, relatórios research e relógio. Execute ce-strategy e ce-spike; escolha solução e fallback em STRATEGY com aprovação humana. Não bloqueie atividades independentes. Aplique ce-architecture e ce-eval; atualize SPEC, ARCHITECTURE, CONTRACTS, DESIGN (Dev 2), EVALS (Dev 4), DECISIONS e EXECUTION. Divida quatro frentes por módulo/fatia/problema/experimento, priorize caminho crítico, dono único de arquivos, baseline até 120. Crie TASKS e tasks/Txx.md usando template. Solicite ce-review de PLANO em contexto independente (reviewer recebe brief, rubrica e artefatos); corrija bloqueadores, no máximo duas rodadas; aprovar contrato e base SHA humana até 40 min. Se tempo apertado, documente mínimo útil e corte extras; não gastar 72 min planejando. Compartilhe via Git/PR autorizado. Retorne GO/NEEDS_REVISION/BLOCKED e próximos comandos por dono.

@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+CLAUDE.local.md
+.mcp.json
+.engineering/local/
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+.DS_Store

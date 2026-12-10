@@ -1,0 +1,9 @@
+---
+name: competition-research
+description: Conduzir pesquisa paralela por integrante, com evidências e decisão acionável.
+disable-model-invocation: true
+---
+
+# competition-research
+
+Argumentos: $ARGUMENTS (DEV-n e domain|benchmark-design|methods|evaluation, opcional pergunta específica). Leia ce-research/SKILL.md, CHALLENGE/RUBRIC e template RESEARCH. Use modo indicado, 3–5 fontes realmente pertinentes, dados/licença/versões. Se rede vedada, use somente fontes permitidas. Gravar research/DEV-n-<modo>.md, dono único. Se achar capacidade essencial, aplique ce-capability por no máximo 5 min. Não alterar estratégia/contrato sozinho. Informar achados, alternativas, hipótese crítica, ação e limite. Entregar até T+25 ou janela combinada; continue pesquisas dirigidas em paralelo durante implementação.

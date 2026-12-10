@@ -1,0 +1,9 @@
+---
+name: competition-sync
+description: Sincronizar as quatro frentes, integrar mudanças autorizadas e ajustar prioridades pela rubrica.
+disable-model-invocation: true
+---
+
+# competition-sync
+
+Argumento: $ARGUMENTS (minuto real). Líder + Dev 4: consulte RUN, RUBRIC, TASKS, progress, reviews, RESULTS e git status/log; solicite SHA/contrato/evidências de cada dono. Arquivos de clone remoto não atualizam sozinhos; sincronize Git somente autorizado. Liste obrigatórios FAIL/NOT_VERIFIED, riscos, caminho crítico, bloqueios, mudanças de contrato e oportunidades. Integre apenas PRs revisados e autorizados, de forma incremental; execute ce-verify no SHA integrado, compare baseline. Não confunda teste de branch com integrado. Se vermelho, encaminhar dono ou reversão aprovada. Atualize TASKS/RUN/RESULTS e próximos comandos. Gate 80 primeiro fluxo, 120 baseline (cortar extras se não verde), 195 freeze, 220 candidato. Limite reunião 2–3 min, não aguarde todo mundo se tarefa pronta.

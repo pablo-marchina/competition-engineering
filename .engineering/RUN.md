@@ -1,0 +1,16 @@
+# Operação da prova — líder + Dev 4
+- Modo: TREINO (alterar para PROVA somente após autorização)
+- T0 oficial (ISO com fuso): PENDENTE
+- Fim oficial: PENDENTE
+- Tempo restante informado pelo relógio humano: PENDENTE
+- Formato: PENDENTE (produto / algoritmo / repo / API / dados)
+- IA / internet / materiais prévios / templates / máquinas / ferramentas permitidos: PENDENTE
+- Repositório e branch autorizados: PENDENTE
+- Envio / judge / formato / prazo / confirmação: PENDENTE
+- Integrador: DEV-1; responsável pelo relógio/envio: DEV-4 (adaptar)
+- Base SHA compartilhado: PENDENTE
+- Contrato versão: PENDENTE
+- Último checkpoint: PENDENTE
+- Última baseline verde: PENDENTE
+- Freeze opcionais: T+195; candidato: T+220 (ajustar conforme instruções)
+- Fonte oficial de esclarecimentos: PENDENTE
