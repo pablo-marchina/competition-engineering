@@ -73,4 +73,4 @@ Leia [auditoria de referências](docs/archive/AUDIT-REFERENCES.md), [mapa de aci
 [Claude Code — operação avançada](docs/CLAUDE-OPERATIONS.md) reúne seleção de contexto, subagentes, memória, grafos, custos, worktrees, hooks, sandbox e prompts curtos de delegação. Use somente capacidades já testadas.
 
 ## Revisão final — V4
-Comece pela [folha única de 240 minutos](docs/CARD-240.md) e pelo [modo de workspace](docs/WORKSPACE.md). O kit continua com os mesmos sete comandos, 33 skills e 17 agentes. O [relatório de auditoria final](docs/archive/FINAL-AUDIT.md) reúne cobertura, ajustes e limites. O executor aceita `--repo` para validar o produto separado. Não é um controlador autônomo. Não há necessidade de instalar todos os plugins.
+Comece pela [folha única de 240 minutos](docs/CARD-240.md) e pelo [modo de workspace](docs/WORKSPACE.md). O kit continua com os mesmos sete comandos, 34 skills e 17 agentes. O [relatório de auditoria final](docs/archive/FINAL-AUDIT.md) reúne cobertura, ajustes e limites. O executor aceita `--repo` para validar o produto separado. Não é um controlador autônomo. Não há necessidade de instalar todos os plugins.

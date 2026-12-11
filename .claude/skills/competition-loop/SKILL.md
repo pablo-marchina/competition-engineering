@@ -11,7 +11,7 @@ Argumentos: $ARGUMENTS (DEV-n Txx minutos). Confirme tarefa/dono/branch/base/con
 1. SELECT: selecionar tarefa autorizada com dependências satisfeitas e maior prioridade. Não duplicar dono.
 2. CONTEXT: ce-context → PRP; ce-research/ce-capability apenas lacuna que altera execução; se necessário, spike.
 3. EVAL FIRST: ce-eval / testes RED quando aplicável; separar casos reservados.
-4. BUILD: ce-build → solução mínima e green; ce-design se UI; ce-demo só se autorizada e baseline protegida.
+4. BUILD: ce-build → solução mínima e green; ce-synthetic-data se precisar de dados de demo/teste; ce-design se UI; ce-demo só se autorizada e baseline protegida.
 5. VERIFY: ce-verify e comandos reais; falhou → ce-debug.
 6. REVIEW: fixe o diff/base/HEAD a revisar (commit local autorizado antes da aprovação final; se ainda dirty, trate como revisão preliminar e revalide o commit); ce-review spec antes de quality; delegar subagente independente ou colega em sessão nova. Se indisponível, NOT_VERIFIED, solicitar.
 7. FIX: reproduzir, alterar mínimo, verificar e re-revisar; após 2 tentativas malsucedidas por problema, BLOCKED.

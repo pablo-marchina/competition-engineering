@@ -62,6 +62,7 @@ Ações 2a–2d simultâneas, 3 pode começar com evidência suficiente. Spikes 
 - `/ce-judge` — Simular banca ou judge independente a partir da rubrica e versão integrada.. [Prompt completo](../.claude/skills/ce-judge/SKILL.md)
 - `/ce-case-frame` — Enquadrar um case: dor, afetados, soluções, impacto e escolha. [Prompt completo](../.claude/skills/ce-case-frame/SKILL.md)
 - `/ce-readme` — Escrever ou revisar o README do produto entregue. [Prompt completo](../.claude/skills/ce-readme/SKILL.md)
+- `/ce-synthetic-data` — Gerar dados fictícios reproduzíveis para demo e testes. [Prompt completo](../.claude/skills/ce-synthetic-data/SKILL.md)
 - `/ce-drill` — Gerar desafio surpresa de treinamento, sem solução antecipada.. [Prompt completo](../.claude/skills/ce-drill/SKILL.md)
 
 ## Rotas V3 (sob demanda, não alteram a sequência de sete comandos)
