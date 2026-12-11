@@ -79,5 +79,7 @@ class TestFinal(unittest.TestCase):
         loop=skills['competition-loop'].read_text()
         for name in ('ce-algorithm','ce-data-ai','ce-security','ce-reliability','ce-ux-eval','ce-release','ce-design','ce-context','ce-review','ce-verify','ce-research','ce-capability'):
             self.assertIn(name,loop); self.assertIn(name,skills)
+        researchers={'ce-domain-researcher','ce-benchmark-researcher','ce-method-researcher'}
         for p in (root/'.claude/agents').glob('*.md'):
-            self.assertEqual(kit.frontmatter(p)[0]['tools'],'Read, Grep, Glob')
+            expected='Read, Grep, Glob, WebSearch, WebFetch' if p.stem in researchers else 'Read, Grep, Glob'
+            self.assertEqual(kit.frontmatter(p)[0]['tools'],expected)
