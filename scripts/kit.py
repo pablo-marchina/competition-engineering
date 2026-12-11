@@ -27,7 +27,7 @@ def frontmatter(path):
 
 def doctor(root=ROOT):
     errors = []
-    required = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'BRIEF.md', 'docs/RUNBOOK-240.md', 'docs/TEAM.md', 'docs/PROMPTS.md', 'docs/TOOLS.md', 'docs/PLAYBOOK-ADJACENTE.md', 'docs/GATES.md', 'docs/QUICK-START.md', 'docs/WORKSPACE.md', 'docs/CARD-240.md']
+    required = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'BRIEF.md', 'docs/TEAM.md', 'docs/PROMPTS.md', 'docs/TOOLS.md', 'docs/PLAYBOOK-ADJACENTE.md', 'docs/GATES.md', 'docs/WORKSPACE.md', 'docs/CARD-240.md']
     required += [f'.engineering/{n}.md' for n in ('RUN','CHALLENGE','RUBRIC','STRATEGY','SPEC','ARCHITECTURE','CONTRACTS','DESIGN','DECISIONS','EVALS','TASKS','EXECUTION','RESULTS','DEMO','DELIVERY','RISKS','SECURITY')]
     required += [f'.engineering/progress/dev-{i}.md' for i in range(1,5)]
     required += [f'.claude/skills/competition-{n}/SKILL.md' for n in ('start','research','plan','loop','sync','optimize','delivery')]

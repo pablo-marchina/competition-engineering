@@ -17,7 +17,7 @@ Ações 2a–2d simultâneas, 3 pode começar com evidência suficiente. Spikes 
 
 ## Prompts copiáveis (sem plugin)
 **Orquestrador líder:**
-> Leia AGENTS.md, BRIEF.md, .engineering/RUN.md e docs/RUNBOOK-240.md. Execute .claude/skills/competition-start/SKILL.md. Distribua quatro pesquisas simultâneas e diga próximos comandos por pessoa. Consolide em competition-plan, com revisão independente. A cada checkpoint, execute competition-sync com o minuto informado. Priorize rubrica, baseline e entrega; nunca supor visibilidade dos outros computadores, prazo ou autorização.
+> Leia AGENTS.md, BRIEF.md, .engineering/RUN.md e docs/CARD-240.md. Execute .claude/skills/competition-start/SKILL.md. Distribua quatro pesquisas simultâneas e diga próximos comandos por pessoa. Consolide em competition-plan, com revisão independente. A cada checkpoint, execute competition-sync com o minuto informado. Priorize rubrica, baseline e entrega; nunca supor visibilidade dos outros computadores, prazo ou autorização.
 
 **Dev 1**: `Leia .claude/skills/competition-loop/SKILL.md. DEV-1 Txx 25. Meu escopo é núcleo/contratos aprovados. Priorize caminho crítico. Não alterar contratos sem aprovação; registre decisão e evidência. Siga o PRP e handoff.`
 

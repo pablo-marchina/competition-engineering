@@ -1,6 +1,11 @@
 # Folha de operação — quatro pessoas / quatro horas
 
-**Objetivo:** atender todos os obrigatórios e maximizar a rubrica com evidências; não maximizar número de skills. T0 é o início real informado pela organização. Se kit, IA, pesquisa ou material prévio não estiverem autorizados, não os utilize. Não tocar no FilasOff congelado. Antes de começar, leia [WORKSPACE](WORKSPACE.md), declare as raízes e confirme regras.
+**Objetivo:** atender todos os obrigatórios e maximizar a rubrica com evidências; não maximizar número de skills. T0 é o início real informado pela organização. Se kit, IA, pesquisa ou material prévio não estiverem autorizados, não os utilize. Não tocar no FilasOff congelado. Esta é a folha única de operação do dia; não substitui enunciado nem regulamento.
+
+## Antes da prova
+Somente em repo de treino: `python scripts/kit.py doctor`, `python -m unittest discover -s tests -v`, Claude autenticado, uma sessão por pessoa e smoke das ferramentas necessárias. Ler [SETUP](SETUP.md) e decidir perfil. No dia, seguir regras; se kit/IA/material prévio forem proibidos, não usar. Antes de qualquer loop, escolher o modo em [WORKSPACE](WORKSPACE.md), declarar as duas raízes e confirmar que todos receberam a mesma versão do contrato e a mesma base do produto.
+
+Relógio único com T0 informado no local. Quatro pessoas × 4h são 16 pessoa-horas brutas, não 16h de prazo. Todos podem implementar, pesquisar e avaliar em paralelo; contratos, requisitos e integração são pontos de sincronização.
 
 | Min | Dev 1 | Dev 2 | Dev 3 | Dev 4 | Marco |
 |---:|---|---|---|---|---|
@@ -34,5 +39,24 @@
 | Demonstração | ce-demo, gravação/2D primeiro; 3D/vídeo só se setup testado e útil |
 | Entrega | ce-release, ce-security, verify/gate ou testes nativos |
 
+## Gates e regras de corte
+- 10: requisitos/regras identificados; se ambíguo, pergunte e registre hipótese provisória.
+- 25: decisão principal + fallback; se spike falhar, pivotar. Não gastar >5 min buscando ferramenta; não repetir pesquisa sem uma decisão a alterar.
+- 40: contratos mínimos congelados, tarefas com dono, testes e base SHA. Sem contrato, trabalhe só em pesquisa, testes e protótipos descartáveis.
+- 80: fluxo mínimo ponta a ponta, mesmo simples. Se não funcionar, todos ajudam no caminho crítico; nada de vídeo/3D.
+- 120: todos obrigatórios em baseline ou lacunas explícitas; se vermelho, cortar extras e priorizar conformidade, não refinamento.
+- 160: selecionar 1–2 diferenciais medíveis. Sem baseline verde, nenhum stretch goal.
+- 195: freeze de opcionais. Só correções de obrigatórios, regressões ou blockers, aprovadas pelo líder.
+- 220: SHA candidato, validação atual, materiais prontos. Submeter assim que pronto; reservar margem para upload, confirmação e falhas.
+
+Cada checkpoint dura 2–3 min: donos informam SHA, status, evidência e bloqueio; líder lê rubrica, decide próxima prioridade e atualiza contrato/tarefa quando necessário. Integre cedo, não espere o checkpoint se tarefa pronta. A cada 20–30 min, sync verbal. O tempo é instrução supervisionada: use relógio real, não dependa do modelo para saber a hora.
+
+## Se o formato for diferente
+- Algoritmos/judge: 0–15 regras, limites, exemplos e distribuição; 15–180 ciclos por problema com oráculo/brute force pequeno, casos extremos, complexidade, testes aleatórios e submissões autorizadas; 180–240 otimizar, validar I/O e enviar. Sem UI, benchmark de mercado, vídeo ou infraestrutura desnecessária. Dividir por problema e dificuldade, não por camadas.
+- Repo desconhecido: exploração sem edição, baseline de testes e mapa de símbolos; primeiro corrigir requisitos do repo. Não fazer scaffold novo.
+- API/dados/IA: spike real de acesso, schema, dados, baseline e métricas antes de depender do serviço; fallback explícito permitido. Verificar limites, timeout, idempotência, privacidade.
+- Produto aberto ou case: usar a tabela principal. Design, avaliação e README evoluem junto ao código.
+- Sem IA/sem internet: seguir regras; trabalhar manualmente, documentação local só se permitida.
+
 ## Parada e recuperação
-3 min antes de gate: checkpoint/handoff. Não iniciar tarefa fora do escopo ou orçamento. Revisor diferente do dono; não confundir relatório de branch com produto integrado. Sem ferramenta pré-testada, fallback. Sem evidência, NOT_VERIFIED. Relógio humano e canal oficial prevalecem; não perder prazo por gate interno. Referências detalhadas: [RUNBOOK-240](RUNBOOK-240.md), [PROMPTS](PROMPTS.md), [CAPABILITY-ROUTING](CAPABILITY-ROUTING.md), [GATES](GATES.md).
+3 min antes de gate: checkpoint/handoff. Não iniciar tarefa fora do escopo ou orçamento. Revisor diferente do dono; não confundir relatório de branch com produto integrado. Sem ferramenta pré-testada, fallback. Sem evidência, NOT_VERIFIED. Relógio humano e canal oficial prevalecem; não perder prazo por gate interno. Referências detalhadas: [TEAM](TEAM.md), [PROMPTS](PROMPTS.md), [CAPABILITY-ROUTING](CAPABILITY-ROUTING.md), [GATES](GATES.md).

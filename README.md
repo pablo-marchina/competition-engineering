@@ -28,7 +28,7 @@ Framework de treinamento e operação supervisionada para um desafio desconhecid
 
 Se o Claude não reconhecer um comando, peça `Leia .claude/skills/<nome>/SKILL.md e execute as instruções para [argumentos]`. Para Codex, use o mesmo AGENTS.md e leia as skills explicitamente (não presuma detecção da pasta .claude).
 
-**Leitura rápida no sábado:** [roteiro de 240 minutos](docs/RUNBOOK-240.md) → [perfis](docs/TEAM.md) → [prompts](docs/PROMPTS.md) → [loops](docs/LOOPS.md). O catálogo de ferramentas não é uma lista de instalações obrigatórias.
+**Leitura rápida no sábado:** [roteiro de 240 minutos](docs/CARD-240.md) → [perfis](docs/TEAM.md) → [prompts](docs/PROMPTS.md) → [loops](docs/LOOPS.md). O catálogo de ferramentas não é uma lista de instalações obrigatórias.
 
 ## Organização
 ```
@@ -66,7 +66,7 @@ Leia [auditoria de referências](docs/archive/AUDIT-REFERENCES.md), [mapa de aci
 - [Playbook adjacente](docs/PLAYBOOK-ADJACENTE.md): fluxos condicionais de algoritmo, dados/IA, segurança, resiliência, UX e release.
 - [Cobertura V3](docs/archive/COVERAGE-V3.md): código vs workflow vs integração externa.
 - [Gates](docs/GATES.md): orçamento efetivo por rodada e consistência estrutural de evidência final. Os sete comandos principais não mudam.
-- [Folha rápida](docs/QUICK-START.md): única página operacional de referência no dia. Leia o catálogo antes, não durante a prova. Não utilizar sem autorização.
+- [Folha rápida](docs/CARD-240.md): única página operacional de referência no dia. Leia o catálogo antes, não durante a prova. Não utilizar sem autorização.
 
 **Atenção ao item 6.2:** confirmar reutilização de código/material prévio. Este repositório é para treinamento separado, não deve ser copiado automaticamente para o repositório entregue.
 
