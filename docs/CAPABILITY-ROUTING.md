@@ -4,6 +4,7 @@ Não é lista de instalações. Use apenas ferramentas autorizadas e com teste l
 
 | Gatilho real | Skill interna | Capacidade externa possível | Evidência mínima / fallback | Dono e limite |
 |---|---|---|---|---|
+| Case de negócio ou produto aberto | ce-case-frame | dados do enunciado, fontes públicas | dor, usuário, 2–3 soluções, métrica de impacto e escolha / leitura humana | Dev 1, 10–15 min |
 | Critérios novos ou ambíguos | ce-challenge | documentação oficial | requisito numerado e dúvida registrada / leitura humana | Dev 1, 10 min |
 | Decisão de domínio ou referência | ce-research | Firecrawl, GitHub, Scholar | 3–5 fontes e comparação útil / docs públicas permitidas | cada dono, 5–15 min |
 | API ou versão desconhecida | ce-context | Context7 | trecho docs para versão instalada + exemplo / docs oficiais locais | dono, 5 min |
@@ -29,7 +30,7 @@ Não é lista de instalações. Use apenas ferramentas autorizadas e com teste l
 
 ## Como aplicar sem instalar plugins demais
 - ECC e Superpowers: os conceitos essenciais já estão no kit. Se instalados, verifique a descoberta e use skills específicas para uma tarefa; não execute dois planejadores globais nem aceite refatorações extras ditadas por outro workflow. Escolha um complemento, desative sobreposições e hooks que atrasem os checkpoints.
-- Skills com `disable-model-invocation: true` são comandos manuais: competition-* e ce-drill. As 23 auxiliares `ce-*` podem ser acionadas sob demanda; quando a CLI não oferecer Skill, leia o caminho explícito. Não confunda ler um arquivo com invocação nativa ou permissão de ferramentas.
+- Skills com `disable-model-invocation: true` são comandos manuais: competition-* e ce-drill. As auxiliares `ce-*` podem ser acionadas sob demanda; quando a CLI não oferecer Skill, leia o caminho explícito. Não confunda ler um arquivo com invocação nativa ou permissão de ferramentas.
 - Subagentes do kit têm Read/Grep/Glob; os três pesquisadores (ce-domain-researcher, ce-benchmark-researcher, ce-method-researcher) também têm WebSearch/WebFetch, para usar só se internet for permitida. Nenhum subagente edita ou executa comandos; o agente principal autorizado executa testes e produz screenshots. Outro desenvolvedor ou sessão autorizada verifica de modo independente. Não atribua rede, edição ou Bash a agente que não as possui.
 - Uma ferramenta marcada no catálogo não é instalada. Teste acesso, limite de conta, permissões, tempo e fallback antes da prova. Não gere `skills-lock.json` fictício; use o do gerenciador real e fixe o commit de origem quando possível.
 - Leia somente o procedimento acionado e referências pertinentes. Não carregue todos os docs e memória histórica em cada sessão.
