@@ -50,7 +50,7 @@ def doctor(root=ROOT):
     for name in ('ce-algorithm','ce-data-ai','ce-security','ce-reliability','ce-ux-eval','ce-release'):
         if not (root/'.claude/skills'/name/'SKILL.md').is_file(): errors.append(f'Falta skill {name}')
     if len(skills)<31 or len(agents)<17: errors.append('Catálogo incompleto')
-    for p in (root/'config/mcp.example.json',root/'.engineering/checks.example.json'):
+    for p in (root/'config/mcp.example.json',root/'.engineering/checks.example.json',root/'.claude/settings.json'):
         try: json.loads(p.read_text(encoding='utf-8'))
         except (OSError,ValueError) as e: errors.append(str(e))
     print(f'Kit: {len(skills)} skills, {len(agents)} agentes, Python {sys.version.split()[0]}')

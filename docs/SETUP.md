@@ -41,3 +41,8 @@ Teste uma sessão por humano, uma revisão separada, um ciclo browser se UI, tro
 Para operação específica da CLI e prompts curtos de delegação, leia [CLAUDE-OPERATIONS](CLAUDE-OPERATIONS.md). Não utilizar todas as extensões simultaneamente; confirmar descoberta e permissões na versão instalada.
 
 V4: [WORKSPACE](WORKSPACE.md) explica operação separada e modo sem kit. Teste a opção `--repo` em laboratório e a descoberta de skills com `/skills`. Não confunda carregamento de instruções com permissão de executar. Não instale ou utilize capacidades ainda não validadas durante a prova; fallback manual é suficiente.
+
+## Permissões pré-aprovadas
+O arquivo `.claude/settings.json` libera sem pedir confirmação os comandos que mais se repetem numa prova: scripts do npm, lint, typecheck e testes, leitura do Git (status, diff, log, show, branch), troca de branch, `git add`, consulta de PRs no GitHub e o `scripts/kit.py`. Commit, push, merge, deploy e instalação de pacote novo continuam pedindo confirmação. Também bloqueia a leitura de arquivos `.env` com segredos (o `.env.example` continua legível) e comandos destrutivos como `git push --force`, `git reset --hard` e `rm -rf`.
+
+Ele vale quando o Claude é aberto na raiz do kit. Se o produto estiver em outro repositório e o Claude for aberto lá, copie o bloco `permissions` para o `.claude/settings.local.json` do produto, que não é versionado, ou para o seu `~/.claude/settings.json`. Não versione esse arquivo no repositório entregue. Confira as regras ativas com `/permissions` antes da prova.
