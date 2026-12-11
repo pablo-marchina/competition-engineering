@@ -38,7 +38,7 @@ Relógio único com T0 informado no local. Quatro pessoas × 4h são 16 pessoa-h
 | Web/produto | [STACK](STACK.md) (Next.js, Supabase, Vercel), ce-design + ce-ux-eval, screenshot/browser real |
 | Demonstração | ce-demo, gravação/2D primeiro; 3D/vídeo só se setup testado e útil |
 | Case / produto aberto | ce-case-frame antes do plano |
-| Entrega | ce-release, ce-security, verify ou testes nativos |
+| Entrega | ce-readme (rascunho T+80, final até T+195), ce-release, ce-security, verify ou testes nativos |
 
 ## Gates e regras de corte
 - 10: requisitos/regras identificados; se ambíguo, pergunte e registre hipótese provisória.
