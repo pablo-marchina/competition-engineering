@@ -31,7 +31,7 @@ Este kit consolida as pesquisas do projeto e adapta conceitos; não é cópia ou
 - https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop — loop opcional limitado.
 
 ## Demais ferramentas
-[TOOLS.md](TOOLS.md) contém o catálogo amplo de pesquisa, design, memória, grafos, vídeo, simulação, avaliação e infraestrutura. [Arquivo histórico](archive/hack-brasil-2026-2026-10-29.md) preserva o dossiê original, não serve como regra vigente.
+[TOOLS.md](../TOOLS.md) contém o catálogo amplo de pesquisa, design, memória, grafos, vídeo, simulação, avaliação e infraestrutura. [Arquivo histórico](hack-brasil-2026-2026-10-29.md) preserva o dossiê original, não serve como regra vigente.
 
 ## Ampliação V3
 [RESEARCH-V3.md](RESEARCH-V3.md) é o registro das fontes reconferidas e novas em 10/12, com princípios, adaptações, gatilhos e limitações. [COVERAGE-V3.md](COVERAGE-V3.md) mapeia aplicação. O catálogo histórico permanece, mas não equivale a uma auditoria de todas as versões.

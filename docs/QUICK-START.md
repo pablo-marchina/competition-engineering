@@ -1,5 +1,5 @@
 # Folha rápida — 4 pessoas / 240 minutos
-**Antes:** somente em repo de treino. `python scripts/kit.py doctor`, `python -m unittest discover -s tests -v`, Claude autenticado, 1 sessão por pessoa, smoke das ferramentas necessárias. Ler SETUP, READINESS e decidir perfil. Não tocar no FilasOff congelado. No dia: seguir regras; se kit/IA/material prévio proibido, não usar.
+**Antes:** somente em repo de treino. `python scripts/kit.py doctor`, `python -m unittest discover -s tests -v`, Claude autenticado, 1 sessão por pessoa, smoke das ferramentas necessárias. Ler SETUP e decidir perfil. Não tocar no FilasOff congelado. No dia: seguir regras; se kit/IA/material prévio proibido, não usar.
 
 | Min | Dev 1 — núcleo | Dev 2 — design | Dev 3 — método | Dev 4 — avaliação |
 |---|---|---|---|---|
