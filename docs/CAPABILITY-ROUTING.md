@@ -24,6 +24,7 @@ Não é lista de instalações. Use apenas ferramentas autorizadas e com teste l
 | Revisão do diff | ce-review | PR Review Toolkit, ECC reviewers | spec primeiro; qualidade depois; revisão independente / outro dev | revisores, 5–10 min |
 | Medição de IA/dados | ce-data-ai, ce-eval, competition-optimize | Promptfoo/DeepEval; pandas/DuckDB/OR-Tools conforme problema | casos reservados, baseline e métrica / teste pequeno | Dev 3/4 |
 | Demo visual relevante | ce-demo | Motion, Remotion OU HyperFrames; Three.js/R3F se espacial | preview real e reprodução; 2D ou gravação fallback | Dev 2/4, 10–25 min |
+| Projeto web novo | competition-plan | Next.js, Supabase e Vercel conforme [STACK](STACK.md) | build local e URL no ar até T+80 / build local e gravação | Dev 1 cria, Dev 4 publica |
 | Entrega | competition-delivery | Git, CLI, deploy somente se exigido | SHA, execução limpa, matriz e recibo oficial | Dev 4, até T+240 |
 
 ## Como aplicar sem instalar plugins demais
