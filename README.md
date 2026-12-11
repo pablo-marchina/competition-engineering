@@ -59,7 +59,7 @@ Crie um repo **privado de treinamento**, separado do FilasOff. Se recebeu o bund
 Skills e agentes são originais, baseados nas referências em [SOURCES](docs/archive/SOURCES.md). Não vendorizamos plugins de terceiros e não instalamos nada automaticamente. Scripts são auxiliares, não um scheduler de quatro máquinas: relógio, autorização, handoffs e merge continuam sob supervisão humana. [Matriz de cobertura](docs/archive/COVERAGE.md) distingue capacidade incluída, opcional e não implementada.
 
 ## Revisão de 10/12 — versão auditada
-Leia [auditoria de referências](docs/archive/AUDIT-REFERENCES.md), [mapa de acionamento](docs/CAPABILITY-ROUTING.md) e [pré-flight](docs/archive/READINESS.md). Esta revisão separa capacidade nativa, procedimento orientado por prompt e integração externa não instalada. A validação final agora pode exigir SHA limpo com `--candidate-sha`. Não há motivo para adicionar todas as ferramentas à prova.
+Leia [auditoria de referências](docs/archive/AUDIT-REFERENCES.md), [mapa de acionamento](docs/CAPABILITY-ROUTING.md) e [pré-flight](docs/archive/READINESS.md). Esta revisão separa capacidade nativa, procedimento orientado por prompt e integração externa não instalada. A validação final roda `verify` num checkout limpo do commit entregue. Não há motivo para adicionar todas as ferramentas à prova.
 
 ## V3 — expansão de pesquisa e correções de operação
 - [Pesquisa ampliada](docs/archive/RESEARCH-V3.md): fontes novas e antigas reconferidas, decisões e limites.
@@ -73,4 +73,4 @@ Leia [auditoria de referências](docs/archive/AUDIT-REFERENCES.md), [mapa de aci
 [Claude Code — operação avançada](docs/CLAUDE-OPERATIONS.md) reúne seleção de contexto, subagentes, memória, grafos, custos, worktrees, hooks, sandbox e prompts curtos de delegação. Use somente capacidades já testadas.
 
 ## Revisão final — V4
-Comece pela [folha única de 240 minutos](docs/CARD-240.md) e pelo [modo de workspace](docs/WORKSPACE.md). O kit continua com os mesmos sete comandos, 31 skills e 17 agentes. O [relatório de auditoria final](docs/archive/FINAL-AUDIT.md) reúne cobertura, ajustes e limites. O executor agora aceita `--repo` para validar o produto separado e reconfere a configuração versionada no gate. Não é um controlador autônomo. Não há necessidade de instalar todos os plugins.
+Comece pela [folha única de 240 minutos](docs/CARD-240.md) e pelo [modo de workspace](docs/WORKSPACE.md). O kit continua com os mesmos sete comandos, 31 skills e 17 agentes. O [relatório de auditoria final](docs/archive/FINAL-AUDIT.md) reúne cobertura, ajustes e limites. O executor aceita `--repo` para validar o produto separado. Não é um controlador autônomo. Não há necessidade de instalar todos os plugins.

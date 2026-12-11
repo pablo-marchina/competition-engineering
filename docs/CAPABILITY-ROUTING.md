@@ -41,6 +41,6 @@ Não é lista de instalações. Use apenas ferramentas autorizadas e com teste l
 | Fonte/plugin/MCP/segredo | ce-security | revisão local, Gitleaks/Semgrep se aprovados; nenhuma execução desconhecida |
 | API instável/latência | ce-reliability | curl, logs, testes de falha; fallback rotulado |
 | UX real e acessibilidade | ce-ux-eval | Playwright/axe/Impeccable; ensaio com colega |
-| Candidato e entrega | ce-release | clean clone, verify, gate; matriz manual se formato diferente |
+| Candidato e entrega | ce-release | clean clone, verify; matriz manual se formato diferente |
 | Prazo curto/WIP | competition-sync | round e relógio humano; cortar opcionais |
 Consultar [playbook](PLAYBOOK-ADJACENTE.md). Novas skills podem ser acionadas pelo agente somente em tarefa aprovada.
