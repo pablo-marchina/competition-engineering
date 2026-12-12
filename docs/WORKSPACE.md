@@ -20,10 +20,11 @@ Antes de abrir agentes, confirme o regulamento do dia. Este kit não é código 
 A partir do kit, sem copiar scripts para o produto:
 
 ```sh
-python scripts/kit.py verify --repo /caminho/produto --config /caminho/produto/checks.json --task final --budget 120 --candidate-sha SHA_COMPLETO
-python scripts/kit.py gate --repo /caminho/produto --ledger .engineering/local/gate.json --report CAMINHO_REPORT_JSON
+python scripts/kit.py verify --repo /caminho/produto --config /caminho/produto/checks.json --task final --budget 120
 ```
 
-Substituir os caminhos e SHA. A configuração candidata deve existir no commit do produto e ser permitida. Se não for permitida, use os comandos de teste nativos e revisão manual, sem mudar código para satisfazer o kit. Logs ficam no kit, não contaminam o candidato. O relatório e ledger são locais; não são atestado criptográfico. No modo combinado, todo documento rastreado que mudar exige novo SHA e verificação; use PR/chat/ledger para evidências e recibo após freeze. Em qualquer modo, preservar versão submetível e prazo.
+Substituir os caminhos. A configuração de checks deve ser permitida no produto. Se não for permitida, use os comandos de teste nativos e revisão manual, sem mudar código para satisfazer o kit. Logs ficam no kit, não contaminam o candidato. O relatório é local e não é atestado de correção. No modo combinado, todo documento rastreado que mudar exige novo SHA e verificação; use PR/chat para evidências e recibo após freeze. Em qualquer modo, preservar versão submetível e prazo.
 
 Referência: [Claude Code skills — diretórios adicionais](https://code.claude.com/docs/en/skills), [memória e regras](https://code.claude.com/docs/en/memory). A operação real deve ser testada na CLI instalada antes do dia.
+
+Para candidato, acrescente --candidate-sha SHA_COMPLETO; gate opcional com mesmo --repo. Veja [GATES](GATES.md). Worktree não isola portas, processos e banco. Não compartilhar segredos.

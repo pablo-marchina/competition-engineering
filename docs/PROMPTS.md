@@ -1,5 +1,5 @@
 # Prompts em ordem — comandos e fallback portátil
-As skills são os prompts completos, não nomes fictícios. No Claude Code abra a raiz autorizada conforme WORKSPACE.md e use comandos abaixo. Os sete comandos competition-* e ce-drill são manuais; as 23 skills auxiliares podem ser invocadas pelo modelo quando pertinentes ao escopo autorizado. Se o recurso Skill não estiver disponível, leia o SKILL.md pelo caminho completo e aplique os argumentos explicitamente. Nos agentes alternativos, peça leitura do caminho e execução. Subagentes de análise são read-only; pesquisa externa, browser e testes ficam na sessão principal autorizada, que fornece evidências aos revisores.
+As skills são os prompts completos, não nomes fictícios. No Claude Code abra a raiz autorizada conforme WORKSPACE.md e use comandos abaixo. Os sete comandos competition-* e ce-drill são manuais; as skills auxiliares ce-* podem ser invocadas pelo modelo quando pertinentes ao escopo autorizado. Se o recurso Skill não estiver disponível, leia o SKILL.md pelo caminho completo e aplique os argumentos explicitamente. Nos agentes alternativos, peça leitura do caminho e execução. Subagentes de análise não editam nem executam comandos; os três pesquisadores podem usar a web se permitida. Browser e testes ficam na sessão principal autorizada, que fornece evidências aos revisores.
 
 ## Primeiros 40 minutos (4 pessoas)
 | Ordem | Quem | Prompt |
@@ -17,7 +17,7 @@ Ações 2a–2d simultâneas, 3 pode começar com evidência suficiente. Spikes 
 
 ## Prompts copiáveis (sem plugin)
 **Orquestrador líder:**
-> Leia AGENTS.md, BRIEF.md, .engineering/RUN.md e docs/RUNBOOK-240.md. Execute .claude/skills/competition-start/SKILL.md. Distribua quatro pesquisas simultâneas e diga próximos comandos por pessoa. Consolide em competition-plan, com revisão independente. A cada checkpoint, execute competition-sync com o minuto informado. Priorize rubrica, baseline e entrega; nunca supor visibilidade dos outros computadores, prazo ou autorização.
+> Leia AGENTS.md, BRIEF.md, .engineering/RUN.md e docs/CARD-240.md. Execute .claude/skills/competition-start/SKILL.md. Distribua quatro pesquisas simultâneas e diga próximos comandos por pessoa. Consolide em competition-plan, com revisão independente. A cada checkpoint, execute competition-sync com o minuto informado. Priorize rubrica, baseline e entrega; nunca supor visibilidade dos outros computadores, prazo ou autorização.
 
 **Dev 1**: `Leia .claude/skills/competition-loop/SKILL.md. DEV-1 Txx 25. Meu escopo é núcleo/contratos aprovados. Priorize caminho crítico. Não alterar contratos sem aprovação; registre decisão e evidência. Siga o PRP e handoff.`
 
@@ -60,6 +60,9 @@ Ações 2a–2d simultâneas, 3 pode começar com evidência suficiente. Spikes 
 - `/ce-checkpoint` — Salvar estado e handoff reproduzível antes de compactar, trocar tarefa ou integrar.. [Prompt completo](../.claude/skills/ce-checkpoint/SKILL.md)
 - `/ce-resume` — Retomar sessão com contexto atualizado sem refazer tarefas prontas.. [Prompt completo](../.claude/skills/ce-resume/SKILL.md)
 - `/ce-judge` — Simular banca ou judge independente a partir da rubrica e versão integrada.. [Prompt completo](../.claude/skills/ce-judge/SKILL.md)
+- `/ce-case-frame` — Enquadrar um case: dor, afetados, soluções, impacto e escolha. [Prompt completo](../.claude/skills/ce-case-frame/SKILL.md)
+- `/ce-readme` — Escrever ou revisar o README do produto entregue. [Prompt completo](../.claude/skills/ce-readme/SKILL.md)
+- `/ce-synthetic-data` — Gerar dados fictícios reproduzíveis para demo e testes. [Prompt completo](../.claude/skills/ce-synthetic-data/SKILL.md)
 - `/ce-drill` — Gerar desafio surpresa de treinamento, sem solução antecipada.. [Prompt completo](../.claude/skills/ce-drill/SKILL.md)
 
 ## Rotas V3 (sob demanda, não alteram a sequência de sete comandos)
@@ -72,3 +75,5 @@ Ações 2a–2d simultâneas, 3 pode começar com evidência suficiente. Spikes 
 O competition-loop usa as rotas automaticamente conforme necessidade. O humano mantém WIP=1 e tempo real. Em sessões alternativas leia o SKILL.md explícito. Consulte [GATES](GATES.md).
 
 **Prefixo de sessão para todos os comandos:** informe `KIT_ROOT=[raiz do kit]; PRODUCT_ROOT=[raiz Git do produto]; DEV-n; modo TREINO/PROVA; autorização; T0; prazo`. Confirme instruções nativas do produto e leia WORKSPACE. Se nenhuma autorização para kit na prova, não use os prompts preparados. Em laboratório, as duas raízes podem ser iguais.
+
+[Biblioteca de prompts copiáveis](PROMPT-LIBRARY.md) e [roteamento de modelos](MODEL-ROUTING.md). Use apenas o necessário; não são novas etapas.

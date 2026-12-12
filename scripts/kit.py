@@ -27,7 +27,7 @@ def frontmatter(path):
 
 def doctor(root=ROOT):
     errors = []
-    required = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'BRIEF.md', 'docs/RUNBOOK-240.md', 'docs/TEAM.md', 'docs/PROMPTS.md', 'docs/TOOLS.md', 'docs/SOURCES.md', 'docs/RESEARCH-V3.md', 'docs/PLAYBOOK-ADJACENTE.md', 'docs/GATES.md', 'docs/QUICK-START.md', 'docs/COVERAGE-V3.md', 'docs/WORKSPACE.md', 'docs/CARD-240.md', 'docs/FINAL-AUDIT.md']
+    required = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'BRIEF.md', 'docs/TEAM.md', 'docs/PROMPTS.md', 'docs/TOOLS.md', 'docs/archive/SOURCES.md', 'docs/archive/RESEARCH-V3.md', 'docs/PLAYBOOK-ADJACENTE.md', 'docs/GATES.md', 'docs/archive/COVERAGE-V3.md', 'docs/WORKSPACE.md', 'docs/CARD-240.md', 'docs/archive/FINAL-AUDIT.md', 'docs/STACK.md', 'docs/COMPETITION-DAY.md', 'docs/PROMPT-LIBRARY.md', 'docs/MODEL-ROUTING.md']
     required += [f'.engineering/{n}.md' for n in ('RUN','CHALLENGE','RUBRIC','STRATEGY','SPEC','ARCHITECTURE','CONTRACTS','DESIGN','DECISIONS','EVALS','TASKS','EXECUTION','RESULTS','DEMO','DELIVERY','RISKS','SECURITY')]
     required += [f'.engineering/progress/dev-{i}.md' for i in range(1,5)]
     required += [f'.claude/skills/competition-{n}/SKILL.md' for n in ('start','research','plan','loop','sync','optimize','delivery')]
@@ -48,10 +48,10 @@ def doctor(root=ROOT):
                 if (f.get('disable-model-invocation')=='true') != manual:
                     errors.append(f'Política de invocação incorreta: {expected}')
         except (ValueError,OSError) as e: errors.append(str(e))
-    for name in ('ce-algorithm','ce-data-ai','ce-security','ce-reliability','ce-ux-eval','ce-release'):
+    for name in ('ce-algorithm','ce-data-ai','ce-security','ce-reliability','ce-ux-eval','ce-release','ce-case-frame','ce-readme','ce-synthetic-data'):
         if not (root/'.claude/skills'/name/'SKILL.md').is_file(): errors.append(f'Falta skill {name}')
-    if len(skills)<31 or len(agents)<17: errors.append('Catálogo incompleto')
-    for p in (root/'config/mcp.example.json',root/'.engineering/checks.example.json',root/'.engineering/gate.example.json'):
+    if len(skills)<34 or len(agents)<17: errors.append('Catálogo incompleto')
+    for p in (root/'config/mcp.example.json',root/'.engineering/checks.example.json',root/'.engineering/gate.example.json',root/'.claude/settings.json'):
         try: json.loads(p.read_text(encoding='utf-8'))
         except (OSError,ValueError) as e: errors.append(str(e))
     print(f'Kit: {len(skills)} skills, {len(agents)} agentes, Python {sys.version.split()[0]}')

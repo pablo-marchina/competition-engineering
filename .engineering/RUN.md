@@ -3,7 +3,8 @@
 - T0 oficial (ISO com fuso): PENDENTE
 - Fim oficial: PENDENTE
 - Tempo restante informado pelo relógio humano: PENDENTE
-- Formato: PENDENTE (produto / algoritmo / repo / API / dados)
+- Formato: PENDENTE (esperado: case em até 4h; regulamento diz "desafio de programação"; confirmar produto / algoritmo / repo / API / dados)
+- Entregável e critérios específicos do desafio: PENDENTE (há apresentação oral? o que o júri lê ou executa?)
 - IA / internet / materiais prévios / templates / máquinas / ferramentas permitidos: PENDENTE
 - Repositório e branch autorizados: PENDENTE
 - Envio / judge / formato / prazo / confirmação: PENDENTE

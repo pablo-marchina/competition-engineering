@@ -28,7 +28,7 @@ Framework de treinamento e operação supervisionada para um desafio desconhecid
 
 Se o Claude não reconhecer um comando, peça `Leia .claude/skills/<nome>/SKILL.md e execute as instruções para [argumentos]`. Para Codex, use o mesmo AGENTS.md e leia as skills explicitamente (não presuma detecção da pasta .claude).
 
-**Leitura rápida no sábado:** [roteiro de 240 minutos](docs/RUNBOOK-240.md) → [perfis](docs/TEAM.md) → [prompts](docs/PROMPTS.md) → [loops](docs/LOOPS.md). O catálogo de ferramentas não é uma lista de instalações obrigatórias.
+**Leitura rápida no sábado:** [roteiro de 240 minutos](docs/CARD-240.md) → [perfis](docs/TEAM.md) → [prompts](docs/PROMPTS.md) → [loops](docs/LOOPS.md). O catálogo de ferramentas não é uma lista de instalações obrigatórias.
 
 ## Organização
 ```
@@ -56,21 +56,24 @@ Não há `src/`, `frontend/` ou `backend/` pré-criados: descubra o formato do d
 Crie um repo **privado de treinamento**, separado do FilasOff. Se recebeu o bundle, clone com `git clone competition-engineering-final.bundle competition-engineering-final`; se recebeu o ZIP, extraia inclusive diretórios ocultos e inicialize Git. Para criar remoto, autentique o GitHub CLI e rode, na raiz do repo local, `gh repo create competition-engineering --private --source=. --remote=origin --push` (se já existir origin, use outro nome de remoto ou configure manualmente). Convide os outros três como colaboradores. Não envie arquivos de prova, dados privados ou tokens a um remoto não autorizado.
 
 ## Estado do kit
-Skills e agentes são originais, baseados nas referências em [SOURCES](docs/SOURCES.md). Não vendorizamos plugins de terceiros e não instalamos nada automaticamente. Scripts são auxiliares, não um scheduler de quatro máquinas: relógio, autorização, handoffs e merge continuam sob supervisão humana. [Matriz de cobertura](docs/COVERAGE.md) distingue capacidade incluída, opcional e não implementada.
+Skills e agentes são originais, baseados nas referências em [SOURCES](docs/archive/SOURCES.md). Não vendorizamos plugins de terceiros e não instalamos nada automaticamente. Scripts são auxiliares, não um scheduler de quatro máquinas: relógio, autorização, handoffs e merge continuam sob supervisão humana. [Matriz de cobertura](docs/archive/COVERAGE.md) distingue capacidade incluída, opcional e não implementada.
 
 ## Revisão de 10/12 — versão auditada
-Leia [auditoria de referências](docs/AUDIT-REFERENCES.md), [mapa de acionamento](docs/CAPABILITY-ROUTING.md) e [pré-flight](docs/READINESS.md). Esta revisão separa capacidade nativa, procedimento orientado por prompt e integração externa não instalada. A validação final agora pode exigir SHA limpo com `--candidate-sha`. Não há motivo para adicionar todas as ferramentas à prova.
+Leia [auditoria de referências](docs/archive/AUDIT-REFERENCES.md), [mapa de acionamento](docs/CAPABILITY-ROUTING.md) e [pré-flight](docs/archive/READINESS.md). Esta revisão separa capacidade nativa, procedimento orientado por prompt e integração externa não instalada. A validação final roda `verify` num checkout limpo do commit entregue. Não há motivo para adicionar todas as ferramentas à prova.
 
 ## V3 — expansão de pesquisa e correções de operação
-- [Pesquisa ampliada](docs/RESEARCH-V3.md): fontes novas e antigas reconferidas, decisões e limites.
+- [Pesquisa ampliada](docs/archive/RESEARCH-V3.md): fontes novas e antigas reconferidas, decisões e limites.
 - [Playbook adjacente](docs/PLAYBOOK-ADJACENTE.md): fluxos condicionais de algoritmo, dados/IA, segurança, resiliência, UX e release.
-- [Cobertura V3](docs/COVERAGE-V3.md): código vs workflow vs integração externa.
+- [Cobertura V3](docs/archive/COVERAGE-V3.md): código vs workflow vs integração externa.
 - [Gates](docs/GATES.md): orçamento efetivo por rodada e consistência estrutural de evidência final. Os sete comandos principais não mudam.
-- [Folha rápida](docs/QUICK-START.md): única página operacional de referência no dia. Leia o catálogo antes, não durante a prova. Não utilizar sem autorização.
+- [Folha rápida](docs/CARD-240.md): única página operacional de referência no dia. Leia o catálogo antes, não durante a prova. Não utilizar sem autorização.
 
 **Atenção ao item 6.2:** confirmar reutilização de código/material prévio. Este repositório é para treinamento separado, não deve ser copiado automaticamente para o repositório entregue.
 
 [Claude Code — operação avançada](docs/CLAUDE-OPERATIONS.md) reúne seleção de contexto, subagentes, memória, grafos, custos, worktrees, hooks, sandbox e prompts curtos de delegação. Use somente capacidades já testadas.
 
 ## Revisão final — V4
-Comece pela [folha única de 240 minutos](docs/CARD-240.md) e pelo [modo de workspace](docs/WORKSPACE.md). O kit continua com os mesmos sete comandos, 31 skills e 17 agentes. O [relatório de auditoria final](docs/FINAL-AUDIT.md) reúne cobertura, ajustes e limites. O executor agora aceita `--repo` para validar o produto separado e reconfere a configuração versionada no gate. Não é um controlador autônomo. Não há necessidade de instalar todos os plugins.
+Comece pela [folha única de 240 minutos](docs/CARD-240.md) e pelo [modo de workspace](docs/WORKSPACE.md). O kit continua com os mesmos sete comandos, 34 skills e 17 agentes. O [relatório de auditoria final](docs/archive/FINAL-AUDIT.md) reúne cobertura, ajustes e limites. O executor aceita `--repo` para validar o produto separado. Não é um controlador autônomo. Não há necessidade de instalar todos os plugins.
+
+## Dia da final — entrada operacional
+[Passo a passo (Orca ou terminal)](docs/COMPETITION-DAY.md) · [Folha rápida 240 min](docs/CARD-240.md) · [Biblioteca de prompts](docs/PROMPT-LIBRARY.md) · [Modelos por tarefa](docs/MODEL-ROUTING.md). Gate e export-codex opcionais preservados; verificação estrita de SHA disponível. 34 skills, 17 agentes. Nenhuma instalação externa automática; usar apenas se autorizado.

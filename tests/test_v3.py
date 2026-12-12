@@ -66,7 +66,7 @@ class TestV3(unittest.TestCase):
         root=kit.ROOT
         skills=list((root/'.claude/skills').glob('*/SKILL.md'))
         agents=list((root/'.claude/agents').glob('*.md'))
-        self.assertEqual(len(skills),31); self.assertEqual(len(agents),17)
+        self.assertEqual(len(skills),34); self.assertEqual(len(agents),17)
         for p in [root/'README.md',*list((root/'docs').glob('*.md'))]:
             for link in re.findall(r'\]\(([^)]+)\)',p.read_text(encoding='utf-8')):
                 if re.match(r'^(https?://|mailto:|#)',link): continue

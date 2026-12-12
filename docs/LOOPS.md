@@ -36,5 +36,7 @@ Arquivos compartilhados são fatos aprovados, não todo histórico. Auto Memory/
 ### Limites do executor local
 `verify` executa os comandos exatos definidos pela equipe com as permissões do usuário (não é sandbox). Revise o JSON e execute apenas comandos de teste confiáveis, sem tokens em argumentos e sem side effects externos. Timeout limita o processo principal; dependendo do sistema e ferramenta, subprocessos descendentes podem exigir interrupção manual. O orçamento vale para checks, não para o tempo de Git/relatório ou para a sessão Claude. Não confie no script como única barreira de segurança ou prazo.
 
-### Candidato final imutável
-Use `--candidate-sha SHA_COMPLETO` para exigir checkout limpo do SHA escolhido antes e depois dos checks. A saída distingue `command_status` de `candidate_status`; um teste de branch ou árvore suja nunca prova a versão final. O executor recusa configuração vazia e o check ilustrativo `EXEMPLO-*`. Não há garantia de que a configuração cobre todos requisitos: leia EVALS e RUBRIC e execute verificações independentes. O prazo da rodada permanece supervisionado.
+### Versão final
+Rode `verify` num checkout limpo do commit entregue; o relatório registra SHA e árvore suja antes e depois. Um teste de branch ou árvore suja nunca prova a versão final. O executor recusa configuração vazia e o check ilustrativo `EXEMPLO-*`. Não há garantia de que a configuração cobre todos requisitos: leia EVALS e RUBRIC e execute verificações independentes. O prazo da rodada permanece supervisionado.
+
+Validação estrita com --candidate-sha disponível; gate estrutural opcional, não substitui revisão humana. Veja [GATES](GATES.md).
