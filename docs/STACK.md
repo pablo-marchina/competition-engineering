@@ -28,11 +28,13 @@ A chave secreta (service role) nunca vai para o navegador nem para o Git. Ligue 
 ## Deploy na Vercel (Dev 4, até T+80)
 O jeito mais rápido é importar o repositório do GitHub em vercel.com/new: previews das branches e produção apenas no commit integrado aprovado. Pelo terminal:
 ```sh
-npx vercel login
-npx vercel            # cria o projeto e um deploy de preview
-npx vercel env add NEXT_PUBLIC_SUPABASE_URL
-npx vercel env add NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-npx vercel --prod     # publica a URL final
+npx vercel@69.0.0 login
+npx vercel@69.0.0     # preview autorizado
+# Apenas se usar Supabase, configurar ambiente correspondente:
+npx vercel@69.0.0 env add NEXT_PUBLIC_SUPABASE_URL
+npx vercel@69.0.0 env add NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+# Produção apenas após aprovação do commit integrado:
+npx vercel@69.0.0 --prod
 ```
 Abra a URL num navegador anônimo e teste o fluxo principal. Coloque a URL no README do produto assim que o primeiro deploy funcionar. URL cedo reduz risco; não garante execução ou nota. Teste fluxo real e confira SHA publicado.
 

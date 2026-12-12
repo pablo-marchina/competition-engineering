@@ -13,7 +13,7 @@ Estrutura, nesta ordem, com frases curtas e linguagem simples:
 1. Nome e uma frase dizendo o que o produto resolve e para quem.
 2. Link verificado se aplicável. Credencial apenas de conta fictícia isolada, mínima e autorizada, nunca senha real ou token.
 3. O problema: a dor do case e quem é afetado, citando os dados do enunciado.
-4. A solução: o fluxo principal em 3 a 5 passos do ponto de vista do usuário, com 1 a 3 prints reais (salvar em docs/ ou public/ do produto).
+4. A solução: o fluxo principal em 3 a 5 passos do ponto de vista do usuário, com 1 a 3 prints reais se interface existir e captura for permitida (salvar em docs/ ou public/ do produto).
 5. Impacto: a métrica escolhida e o resultado, dizendo se foi medido, calculado ou estimado.
 6. Como funciona: stack, arquitetura em poucas linhas (um diagrama Mermaid só se ajudar) e decisões técnicas relevantes.
 7. Como rodar localmente: pré-requisitos, comandos exatos testados (instalar, configurar .env a partir de .env.example sem segredos, rodar, testar).

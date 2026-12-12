@@ -23,3 +23,5 @@ Se Opus/Haiku indisponível, use Sonnet/medium ou high conforme criticidade; se 
 Para sessão crítica isolada no Orca, se autorizado: `claude --model opus --effort high --add-dir /caminho/kit`. Padrão: `claude --model sonnet --effort medium --add-dir /caminho/kit`. Em CLI incompatível, remova flags não suportadas. Sem permissão para kit/IA, não use.
 
 Fontes: https://code.claude.com/docs/en/sub-agents ; https://code.claude.com/docs/en/skills ; https://code.claude.com/docs/en/model-config ; https://code.claude.com/docs/en/settings . Valide na conta instalada antes de depender do roteamento. Não há scheduler ou hook novo.
+
+Se uma invocação explícita de competition-plan com Opus falhar por disponibilidade, leia o SKILL.md diretamente e aplique o fluxo na sessão Sonnet autorizada. Para analisar um bug crítico em Opus, use prompt P12 ou ce-debug sem invocar competition-loop (o comando manual pode selecionar Sonnet novamente). Não trocar o modelo a cada chamada nem presumir que o launcher aplica settings de outro repo.
