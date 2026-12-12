@@ -2,6 +2,8 @@
 name: competition-delivery
 description: Verificar versão candidata, realizar julgamento adversarial e preparar submissão.
 disable-model-invocation: true
+model: sonnet
+effort: high
 ---
 
 # competition-delivery

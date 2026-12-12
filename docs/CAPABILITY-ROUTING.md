@@ -4,7 +4,7 @@ Não é lista de instalações. Use apenas ferramentas autorizadas e com teste l
 
 | Gatilho real | Skill interna | Capacidade externa possível | Evidência mínima / fallback | Dono e limite |
 |---|---|---|---|---|
-| Case de negócio ou produto aberto | ce-case-frame | dados do enunciado, fontes públicas | dor, usuário, 2–3 soluções, métrica de impacto e escolha / leitura humana | Dev 1, 10–15 min |
+| Case de negócio ou produto aberto | ce-case-frame | dados do enunciado, fontes públicas | dor, usuário, 2–3 soluções, métrica de impacto e escolha / leitura humana | Dev 1, 5–10 min durante T+10–25 |
 | README do produto | ce-readme | prints reais, URL de produção | README com problema, solução, impacto, como rodar e limites / README mínimo | Dev 4, rascunho T+80, final até T+195 |
 | Dados para demo ou teste | ce-synthetic-data | script com seed fixa | dados fictícios rotulados e reproduzíveis / poucos registros escritos à mão | Dev 3, 10 min |
 | Critérios novos ou ambíguos | ce-challenge | documentação oficial | requisito numerado e dúvida registrada / leitura humana | Dev 1, 10 min |
@@ -48,3 +48,5 @@ Não é lista de instalações. Use apenas ferramentas autorizadas e com teste l
 | Candidato e entrega | ce-release | clean clone, verify; matriz manual se formato diferente |
 | Prazo curto/WIP | competition-sync | round e relógio humano; cortar opcionais |
 Consultar [playbook](PLAYBOOK-ADJACENTE.md). Novas skills podem ser acionadas pelo agente somente em tarefa aprovada.
+
+[Roteamento de modelos](MODEL-ROUTING.md) e [operação Orca/terminal](COMPETITION-DAY.md). Web e MCP somente se autorização real de rede e transferência de contexto.

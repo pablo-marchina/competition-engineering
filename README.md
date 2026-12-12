@@ -74,3 +74,6 @@ Leia [auditoria de referências](docs/archive/AUDIT-REFERENCES.md), [mapa de aci
 
 ## Revisão final — V4
 Comece pela [folha única de 240 minutos](docs/CARD-240.md) e pelo [modo de workspace](docs/WORKSPACE.md). O kit continua com os mesmos sete comandos, 34 skills e 17 agentes. O [relatório de auditoria final](docs/archive/FINAL-AUDIT.md) reúne cobertura, ajustes e limites. O executor aceita `--repo` para validar o produto separado. Não é um controlador autônomo. Não há necessidade de instalar todos os plugins.
+
+## Dia da final — entrada operacional
+[Passo a passo (Orca ou terminal)](docs/COMPETITION-DAY.md) · [Folha rápida 240 min](docs/CARD-240.md) · [Biblioteca de prompts](docs/PROMPT-LIBRARY.md) · [Modelos por tarefa](docs/MODEL-ROUTING.md). Gate e export-codex opcionais preservados; verificação estrita de SHA disponível. 34 skills, 17 agentes. Nenhuma instalação externa automática; usar apenas se autorizado.

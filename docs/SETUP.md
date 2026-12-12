@@ -44,3 +44,5 @@ V4: [WORKSPACE](WORKSPACE.md) explica operação separada e modo sem kit. Teste 
 
 ## Permissões conservadoras
 .claude/settings.json usa modo default e aprova somente consultas exatas. Instalações, staging, ações Git externas e deploy pedem confirmação. Não pré-aprovar npm run genérico, npx ou verify arbitrário: scripts podem executar código. Após inspecionar scripts, aprove testes/build específicos localmente. Read deny não impede leitura indireta pelo shell; use sandbox testado, sem credenciais no contexto. Confira /permissions e /status. Se rede proibida, desabilite ferramentas web e MCP efetivamente. Não copie settings para configuração global ou produto sem autorização. Sonnet/medium é padrão; os modelos por tarefa são configurados nas skills/agentes.
+
+[MODEL-ROUTING](MODEL-ROUTING.md) explica seleção nativa e fallback. [COMPETITION-DAY](COMPETITION-DAY.md) e [PROMPT-LIBRARY](PROMPT-LIBRARY.md) são o roteiro e biblioteca de contingência.

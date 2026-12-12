@@ -2,6 +2,8 @@
 name: competition-start
 description: Iniciar o desafio, interpretar critérios oficiais e organizar as quatro frentes.
 disable-model-invocation: true
+model: sonnet
+effort: high
 ---
 
 # competition-start

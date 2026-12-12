@@ -22,3 +22,6 @@ Não copie este kit ou outro material prévio para repositório de submissão se
 ## Regras comuns a todas as skills
 - Toda skill ce-* só se aplica a uma tarefa ou fase já autorizada, dentro do seu escopo e orçamento; não inicia outra frente nem ação externa. Quando chamada por outro workflow, usa os argumentos e o estado fornecidos por ele.
 - Workspace e evidência (ver `docs/WORKSPACE.md`): Git, branch e SHA sempre se referem ao PRODUCT_ROOT; estado de coordenação e logs ficam no KIT_ROOT ou no canal autorizado. No mesmo repo, não faça commit de aprovação depois de congelar o SHA; registre no PR ou chat. Com produto separado, `verify` aceita `--repo`; se não for autorizado, use os testes nativos e a matriz manual. Não copie o kit para o produto.
+
+## Modelos por tarefa
+Use docs/MODEL-ROUTING.md sob demanda. Delegue ao subagente especializado: configuração nativa seleciona modelo/esforço na CLI compatível. Sonnet/medium para execução, Haiku/low para exploração mecânica, Opus/high para arquitetura, estratégia, segurança e juízo crítico quando disponíveis. Escalone uma vez diante de bloqueio decisivo; sem modelo disponível, use fallback autorizado. Nenhuma mudança de modelo altera permissões, escopo, evidência ou revisão.

@@ -75,3 +75,5 @@ Ações 2a–2d simultâneas, 3 pode começar com evidência suficiente. Spikes 
 O competition-loop usa as rotas automaticamente conforme necessidade. O humano mantém WIP=1 e tempo real. Em sessões alternativas leia o SKILL.md explícito. Consulte [GATES](GATES.md).
 
 **Prefixo de sessão para todos os comandos:** informe `KIT_ROOT=[raiz do kit]; PRODUCT_ROOT=[raiz Git do produto]; DEV-n; modo TREINO/PROVA; autorização; T0; prazo`. Confirme instruções nativas do produto e leia WORKSPACE. Se nenhuma autorização para kit na prova, não use os prompts preparados. Em laboratório, as duas raízes podem ser iguais.
+
+[Biblioteca de prompts copiáveis](PROMPT-LIBRARY.md) e [roteamento de modelos](MODEL-ROUTING.md). Use apenas o necessário; não são novas etapas.

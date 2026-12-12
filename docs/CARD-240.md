@@ -37,7 +37,7 @@ Relógio único com T0 informado no local. Quatro pessoas × 4h são 16 pessoa-h
 | Integração | ce-reliability, schema, timeout, fallback |
 | Web/produto | [STACK](STACK.md) (Next.js, Supabase, Vercel), ce-design + ce-ux-eval, screenshot/browser real |
 | Demonstração | ce-demo, gravação/2D primeiro; 3D/vídeo só se setup testado e útil |
-| Case / produto aberto | ce-case-frame antes do plano; ce-synthetic-data para dados de demo |
+| Case / produto aberto | ce-case-frame durante pesquisa T+10–25; ce-synthetic-data para dados de demo |
 | Entrega | ce-readme (rascunho T+80, final até T+195), ce-release, ce-security, verify ou testes nativos |
 
 ## Gates e regras de corte
@@ -61,3 +61,5 @@ Cada checkpoint dura 2–3 min: donos informam SHA, status, evidência e bloquei
 
 ## Parada e recuperação
 3 min antes de gate: checkpoint/handoff. Não iniciar tarefa fora do escopo ou orçamento. Revisor diferente do dono; não confundir relatório de branch com produto integrado. Sem ferramenta pré-testada, fallback. Sem evidência, NOT_VERIFIED. Relógio humano e canal oficial prevalecem; não perder prazo por gate interno. Referências detalhadas: [TEAM](TEAM.md), [PROMPTS](PROMPTS.md), [CAPABILITY-ROUTING](CAPABILITY-ROUTING.md), [GATES](GATES.md).
+
+Passos exatos: [COMPETITION-DAY](COMPETITION-DAY.md). [Biblioteca de prompts](PROMPT-LIBRARY.md) e [roteamento de modelos](MODEL-ROUTING.md).

@@ -2,6 +2,8 @@
 name: competition-loop
 description: Executar uma tarefa com pesquisa, contexto, implementação, testes, revisão e handoff em loop limitado.
 disable-model-invocation: true
+model: sonnet
+effort: medium
 ---
 
 # competition-loop
@@ -22,3 +24,5 @@ Repetir somente tarefas autorizadas dentro da janela. Interromper para contrato 
 **Handoff de execução real:** anote a hora de início, deadline da rodada e gate global mais próximo; orçamento efetivo = menor entre prazo da rodada e gate aplicável. Antes de cada tentativa consulte relógio real. Delegue pesquisa/avaliação a um agente independente somente se não bloquear caminho crítico. Para pesquisa externa delegada, use ce-domain-researcher, ce-benchmark-researcher ou ce-method-researcher (têm WebSearch/WebFetch, só se internet permitida); os demais agentes do kit são somente leitura e precisam receber as fontes já coletadas. Nunca presuma que `ce-review` executa testes por si. Use `docs/CAPABILITY-ROUTING.md` para escolher ferramenta e fallback.
 
 antes de cada rodada, consulte relógio oficial e `round` se T0 registrado (docs/GATES.md). WIP=1 por humano. Se problema fechado, ce-algorithm; dados/IA, ce-data-ai; API/falhas, ce-reliability; risco/integração externa, ce-security; UI, ce-design + ce-ux-eval; entrega/primeiro fluxo, ce-release. São ramificações da etapa atual, não novas filas. Use outro subagente para revisão pertinente e devolva evidência. Se bloqueado >5 min, comunique; não desperdice tempo em agente preso. Faça handoff em templates/HANDOFF.md ou progresso existente.
+
+Roteamento: mantenha implementação corrente Sonnet/medium; delegue análise ao subagente adequado conforme docs/MODEL-ROUTING.md. Escalone decisão crítica, bug difícil ou segurança para Opus/high somente se tempo e quota permitirem. Não reduza rigor de testes ou autorizações; não crie sessões extras por rotina. Registre modelo/esforço efetivos se observados.

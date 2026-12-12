@@ -2,6 +2,8 @@
 name: competition-plan
 description: Convergir pesquisas, validar hipóteses, consolidar especificação, arquitetura, avaliações e plano.
 disable-model-invocation: true
+model: opus
+effort: high
 ---
 
 # competition-plan

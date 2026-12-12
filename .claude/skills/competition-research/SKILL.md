@@ -2,6 +2,8 @@
 name: competition-research
 description: Conduzir pesquisa paralela por integrante, com evidências e decisão acionável.
 disable-model-invocation: true
+model: sonnet
+effort: medium
 ---
 
 # competition-research

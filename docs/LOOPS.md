@@ -38,3 +38,5 @@ Arquivos compartilhados são fatos aprovados, não todo histórico. Auto Memory/
 
 ### Versão final
 Rode `verify` num checkout limpo do commit entregue; o relatório registra SHA e árvore suja antes e depois. Um teste de branch ou árvore suja nunca prova a versão final. O executor recusa configuração vazia e o check ilustrativo `EXEMPLO-*`. Não há garantia de que a configuração cobre todos requisitos: leia EVALS e RUBRIC e execute verificações independentes. O prazo da rodada permanece supervisionado.
+
+Validação estrita com --candidate-sha disponível; gate estrutural opcional, não substitui revisão humana. Veja [GATES](GATES.md).

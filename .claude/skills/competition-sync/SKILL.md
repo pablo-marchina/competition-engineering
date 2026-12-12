@@ -2,6 +2,8 @@
 name: competition-sync
 description: Sincronizar as quatro frentes, integrar mudanças autorizadas e ajustar prioridades pela rubrica.
 disable-model-invocation: true
+model: sonnet
+effort: medium
 ---
 
 # competition-sync

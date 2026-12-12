@@ -2,6 +2,8 @@
 name: competition-optimize
 description: Otimizar resultado da baseline usando critérios oficiais e comparação medida.
 disable-model-invocation: true
+model: sonnet
+effort: medium
 ---
 
 # competition-optimize
