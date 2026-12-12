@@ -4,7 +4,7 @@
 - Git, Python 3.10+, editor e terminal; GitHub CLI opcional; Node/Python/compiladores conforme experiência. Verificar `git --version`, `python --version`, `claude --version` e `gh auth status` se instalado. Windows: `py -3` em vez de `python`, Git Bash ou PowerShell.
 - Cada integrante autentica Claude Code em sua própria conta. Testar um pedido de leitura e um teste local, verificar `/usage`, `/doctor`, `/context`, `/agents`, `/memory`. Ter agente alternativo autorizado e fallback manual. Não compartilhar login ou chaves.
 - Clonar repo de treino privado, confirmar branch e executar `python scripts/kit.py doctor` e `python -m unittest discover -s tests -v`. Validar skills com um desafio fictício. Se instalação de Claude não estiver disponível, usar os prompts diretamente.
-- Para outro agente (Codex, por exemplo), AGENTS.md é a base; peça a leitura do SKILL.md pelo caminho completo. Não precisa habilitar duas ferramentas ao mesmo tempo.
+- Para outro agente (Codex, por exemplo), AGENTS.md é a base; leia SKILL.md pelo caminho completo ou use exportação opcional: python scripts/kit.py export-codex, somente se autorizada. Não precisa habilitar duas ferramentas ao mesmo tempo.
 
 ## 2. Pacotes opcionais — distribuir teste por perfil
 Não instale tudo. Use [TOOLS](TOOLS.md) para escolher. Para cada candidato: ler README, licença, scripts, dependências e permissões; registrar versão/commit; instalar em ambiente de treino, testar uma tarefa; comparar tempo/qualidade; desabilitar se redundante. Não baixar e executar código opaco. Não use `--dangerously-skip-permissions`. O kit não traz MCP ativo, hooks de terceiros ou permissões amplas.
@@ -42,7 +42,5 @@ Para operação específica da CLI e prompts curtos de delegação, leia [CLAUDE
 
 V4: [WORKSPACE](WORKSPACE.md) explica operação separada e modo sem kit. Teste a opção `--repo` em laboratório e a descoberta de skills com `/skills`. Não confunda carregamento de instruções com permissão de executar. Não instale ou utilize capacidades ainda não validadas durante a prova; fallback manual é suficiente.
 
-## Permissões pré-aprovadas
-O arquivo `.claude/settings.json` libera sem pedir confirmação os comandos que mais se repetem numa prova: scripts do npm, lint, typecheck e testes, leitura do Git (status, diff, log, show, branch), troca de branch, `git add`, consulta de PRs no GitHub e o `scripts/kit.py`. Commit, push, merge, deploy e instalação de pacote novo continuam pedindo confirmação. Também bloqueia a leitura de arquivos `.env` com segredos (o `.env.example` continua legível) e comandos destrutivos como `git push --force`, `git reset --hard` e `rm -rf`.
-
-Ele vale quando o Claude é aberto na raiz do kit. Se o produto estiver em outro repositório e o Claude for aberto lá, copie o bloco `permissions` para o `.claude/settings.local.json` do produto, que não é versionado, ou para o seu `~/.claude/settings.json`. Não versione esse arquivo no repositório entregue. Confira as regras ativas com `/permissions` antes da prova.
+## Permissões conservadoras
+.claude/settings.json usa modo default e aprova somente consultas exatas. Instalações, staging, ações Git externas e deploy pedem confirmação. Não pré-aprovar npm run genérico, npx ou verify arbitrário: scripts podem executar código. Após inspecionar scripts, aprove testes/build específicos localmente. Read deny não impede leitura indireta pelo shell; use sandbox testado, sem credenciais no contexto. Confira /permissions e /status. Se rede proibida, desabilite ferramentas web e MCP efetivamente. Não copie settings para configuração global ou produto sem autorização. Sonnet/medium é padrão; os modelos por tarefa são configurados nas skills/agentes.

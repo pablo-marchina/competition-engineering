@@ -5,7 +5,7 @@ description: Enquadrar um case de negócio ou produto aberto — dor, afetados, 
 
 # ce-case-frame
 
-Argumentos: $ARGUMENTS (opcional: DEV-n e pergunta específica). Use quando o enunciado for um case (problema de negócio, social ou de produto) e não um algoritmo com saída exata. Duração alvo: 10 a 15 minutos; não substitui ce-challenge, vem logo depois dele.
+Argumentos: $ARGUMENTS (opcional: DEV-n e pergunta específica). Use quando o enunciado for um case (problema de negócio, social ou de produto) e não um algoritmo com saída exata. Duração alvo: 5–10 minutos dentro de T+10–25, em paralelo às pesquisas; não substitui ce-challenge nem estende o plano.
 
 Leia BRIEF.md, .engineering/RUN.md, CHALLENGE.md e RUBRIC.md. Responda, separando o que está escrito no enunciado do que é hipótese:
 

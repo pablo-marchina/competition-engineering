@@ -12,3 +12,5 @@ Leia CONTRACTS.md (ou o schema real do produto), STRATEGY.md e os dados de exemp
 Gere com script determinístico versionado no produto (por exemplo scripts/seed.ts ou scripts/seed.py) usando seed fixa, sem dependência nova se a linguagem já resolve; prefira gerar um arquivo JSON/CSV ou SQL de seed a inserir direto em banco remoto. Nomes, e-mails, documentos e endereços devem ser claramente fictícios (domínio example.com, CPFs inválidos de propósito, nomes gerados). Marque os dados como sintéticos no arquivo, na interface quando aparecerem e no README.
 
 Verifique: o script roda do zero e gera sempre o mesmo resultado; os dados respeitam o schema; a demo funciona com eles; nenhum valor veio de pessoa real. Registre comando, seed e volume em RESULTS.md. Se uma métrica de impacto for calculada sobre esses dados, diga isso explicitamente onde ela for citada.
+
+Separe fixtures válidas de demo dos casos negativos; não use identificador inválido no fluxo válido se o schema validar formato. Preserve conjunto de avaliação reservado. Métrica simulada não equivale a impacto observado.

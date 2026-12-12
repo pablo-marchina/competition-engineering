@@ -9,17 +9,16 @@ Node 22.23.1 e npm 10.9.8. O create-next-app@latest gerou Next 16.5.1, React 19.
 
 ## Criar o projeto (Dev 1, logo depois do plano)
 ```sh
-npx --yes create-next-app@latest NOME --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm --turbopack --yes
+npx --yes create-next-app@16.5.1 NOME --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm --turbopack --yes
 cd NOME
-npm install @supabase/supabase-js @supabase/ssr
 npm run build
-git add -A && git commit -m "feat: adiciona cliente supabase"
+npm run lint
 ```
-O create-next-app já cria o repositório Git na branch main com um commit inicial, e o `.gitignore` gerado já ignora arquivos `.env*`.
-Em seguida crie o repositório no GitHub (`gh repo create NOME --public --source=. --push` só se a organização pedir repositório público) e passe o link para os outros três. Scripts disponíveis: `npm run dev`, `npm run build`, `npm start` e `npm run lint`.
+Confirme a versão do CLI e scaffold antes de depender deles (16.5.1 é a versão de Next relatada no teste anterior), branch e gitignore reais. Preserve package-lock.json e use npm ci nos clones. Revise diff e faça commit humano. Não criar scaffold se houver repo fornecido.
+Se autorizado e exigido, crie o repositório no GitHub (`gh repo create NOME --public --source=. --push` só se a organização pedir repositório público) e passe o link para os outros três. Scripts disponíveis: `npm run dev`, `npm run build`, `npm start` e `npm run lint`.
 
 ## Supabase (só se o desafio precisar de banco ou login)
-Crie um projeto novo no painel do Supabase e copie a URL e a chave pública (publishable ou anon) em Project Settings, API. Coloque num `.env.local`:
+Instale @supabase/supabase-js e @supabase/ssr apenas se necessário, em versões testadas e registradas no lockfile. Crie um projeto autorizado no painel do Supabase e copie a URL e a chave pública (publishable ou anon) em Project Settings, API. Coloque num `.env.local`:
 ```sh
 NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxx
@@ -27,7 +26,7 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxx
 A chave secreta (service role) nunca vai para o navegador nem para o Git. Ligue o RLS nas tabelas que guardam dados de usuários. Se o desafio não precisar de dados persistentes, não use Supabase: um arquivo JSON ou estado em memória com dados sintéticos é mais rápido e tem menos pontos de falha.
 
 ## Deploy na Vercel (Dev 4, até T+80)
-O jeito mais rápido é importar o repositório do GitHub em vercel.com/new: cada push na main vira deploy. Pelo terminal:
+O jeito mais rápido é importar o repositório do GitHub em vercel.com/new: previews das branches e produção apenas no commit integrado aprovado. Pelo terminal:
 ```sh
 npx vercel login
 npx vercel            # cria o projeto e um deploy de preview
@@ -35,7 +34,7 @@ npx vercel env add NEXT_PUBLIC_SUPABASE_URL
 npx vercel env add NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 npx vercel --prod     # publica a URL final
 ```
-Abra a URL num navegador anônimo e teste o fluxo principal. Coloque a URL no README do produto assim que o primeiro deploy funcionar. Ter uma URL no ar cedo garante a execução técnica mesmo se algo quebrar no fim.
+Abra a URL num navegador anônimo e teste o fluxo principal. Coloque a URL no README do produto assim que o primeiro deploy funcionar. URL cedo reduz risco; não garante execução ou nota. Teste fluxo real e confira SHA publicado.
 
 ## Antes do dia
 Cada pessoa que for publicar faz o login na Vercel e no Supabase, e Dev 4 faz um deploy de teste de um projeto vazio. Se a Vercel falhar no dia, o fallback é rodar `npm run build && npm start` localmente e gravar a tela do fluxo.
