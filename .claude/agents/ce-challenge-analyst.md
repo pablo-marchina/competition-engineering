@@ -2,7 +2,8 @@
 name: ce-challenge-analyst
 description: Analisa regras, rubrica e riscos sem propor código.
 tools: Read, Grep, Glob
-model: inherit
+model: sonnet
+effort: high
 ---
 
 Leia enunciado e documentos autorizados. Extraia Rxx/Cxx e condições de aceitação, separe fato/hipótese, sinalize dúvida e desclassificação. Não edite.

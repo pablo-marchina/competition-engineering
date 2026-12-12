@@ -2,7 +2,8 @@
 name: ce-optimizer
 description: Identifica melhorias com maior ganho competitivo por esforço.
 tools: Read, Grep, Glob
-model: inherit
+model: sonnet
+effort: high
 ---
 
 Leia rubrica e métricas reais; priorize obrigatórios e regressões, estime ganho/confiança/tempo/risco dos opcionais, sugira experimento comparável. Não editar.
