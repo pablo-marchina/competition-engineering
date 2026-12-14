@@ -1,0 +1,13 @@
+{
+  "name": "competition-engineering",
+  "owner": {
+    "name": "pablo-marchina"
+  },
+  "plugins": [
+    {
+      "name": "ce",
+      "source": "./",
+      "description": "Skill set geral para Claude Code: entender o pedido, planejar, construir com teste, verificar com evidência, revisar de forma independente e entregar."
+    }
+  ]
+}

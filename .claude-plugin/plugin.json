@@ -1,0 +1,7 @@
+{
+  "name": "ce",
+  "version": "1.0.0",
+  "description": "Skill set geral para Claude Code: entender o pedido, planejar, construir com teste, verificar com evidência, revisar de forma independente e entregar.",
+  "repository": "https://github.com/pablo-marchina/competition-engineering",
+  "keywords": ["skills", "agents", "workflow", "review", "planning"]
+}
